@@ -24,6 +24,13 @@ for(const [id] of JSON.parse(await fs.readFile('src/data/frameList.json'))){
  const src='/proofs/'+id+'.webp';
  previews[src]=await encode(src,520,580,78);
 }
-await fs.writeFile('src/data/fast.json',JSON.stringify({previews}));
+const sizes={},blur={};
+for(const [src,url] of Object.entries(previews)){
+ const im=sharp('public'+url);
+ const {width,height}=await im.metadata();
+ if(src.startsWith('/proofs/'))blur[src]='data:image/webp;base64,'+(await im.resize(20).webp({quality:36}).toBuffer()).toString('base64');
+ else sizes[src]=width+'/'+height;
+}
+await fs.writeFile('src/data/fast.json',JSON.stringify({previews,sizes,blur}));
 
 await fs.writeFile('src/data/thumbs.json',JSON.stringify(thumbs));

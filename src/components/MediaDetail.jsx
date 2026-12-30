@@ -42,7 +42,7 @@ function Reader({index}){
  },[]);
  const photo=(src,i)=><button key={src} className="folio-photo" aria-label={"Enlarge "+item.title+" image "+(i+1)}
   onClick={()=>{setLarge(src);zoom.current.showModal()}}>
-  <img src={fast.previews[src]||src} style={{backgroundImage:"url("+thumbs[src]+")",backgroundSize:"cover"}} decoding="async" fetchPriority={i?"auto":"high"} alt={item.title+(book?" artwork":" still")+" "+(i+1)}/><span>＋</span>
+  <img src={fast.previews[src]||src} style={{aspectRatio:fast.sizes?.[src],backgroundImage:"url("+thumbs[src]+")",backgroundSize:"cover"}} decoding="async" fetchPriority={i?"auto":"high"} alt={item.title+(book?" artwork":" still")+" "+(i+1)}/><span>＋</span>
  </button>;
  return <dialog className={"folio"+(book?" folio-book":"")} ref={panel} aria-labelledby="essay-title"
   onCancel={e=>{if(e.target===panel.current){e.preventDefault();location.hash="#orbit"}}}

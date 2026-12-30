@@ -105,7 +105,7 @@ function Collection({onClose}){
       <div className="diary-wall" ref={wall} key="wall">
         {rows.map((row,r)=><div key={row[0].id} className="diary-row" style={{"--row":Math.min(r,3)}}>
           {row.map(photo=><article className="diary-shot" key={photo.id} style={{flex:photo.width/photo.height}}>
-            <button className="open-shot" aria-label={"View "+photo.name} onClick={e=>{
+            <button className="open-shot" style={{backgroundImage:"url("+fast.blur?.[preview(photo)]+")",backgroundSize:"cover",backgroundPosition:"center"}} aria-label={"View "+photo.name} onClick={e=>{
               previous.current=e.currentTarget;
               setSelection({photos,index:photos.indexOf(photo)});
             }}>
