@@ -1,3 +1,5 @@
+import thumbs from "../data/thumbs.json";
+import fast from "../data/fast.json";
 import {useEffect,useLayoutEffect,useRef,useState} from "react";
 import {animate,stagger} from "animejs";
 import ArchiveFlight from "./ArchiveFlight";
@@ -98,7 +100,7 @@ export default function OrbitalArchive({onClose,bookmark}){
         <input type="search" aria-label="Search titles" placeholder="Search titles" value={query} onChange={e=>setQuery(e.target.value)}/>
         <div className="arc-grid">
           {matches.map(item=><button className="arc-tile" key={item.id} onClick={()=>read(item)}>
-            <img src={item.cover} alt="" loading="lazy"/><small>{labels[item.category]}</small>{item.title}
+            <img src={fast.previews[item.cover]||item.cover} style={{backgroundImage:"url("+thumbs[item.cover]+")",backgroundSize:"cover"}} alt="" loading="lazy"/><small>{labels[item.category]}</small>{item.title}
           </button>)}
         </div>
         {!matches.length&&<p>No matching titles. <button onClick={()=>setQuery("")}>Clear search</button></p>}

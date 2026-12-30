@@ -61,7 +61,7 @@ export default function Study({ index }) {
       if(visible&&!covered)frame=requestAnimationFrame(draw);
     }
     const resize=new ResizeObserver(()=>{
-      renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+      renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));
       renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);
       refresh();
     });

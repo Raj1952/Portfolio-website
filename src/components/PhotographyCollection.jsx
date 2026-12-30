@@ -1,3 +1,4 @@
+import fast from "../data/fast.json";
 import {useEffect,useLayoutEffect,useMemo,useRef,useState} from "react";
 import proofs from "../data/proofs.json";
 import frames from "../data/frameList.json";
@@ -108,8 +109,8 @@ function Collection({onClose}){
               previous.current=e.currentTarget;
               setSelection({photos,index:photos.indexOf(photo)});
             }}>
-              <img alt={photo.name} width={photo.width} height={photo.height} src={preview(photo)}
-                loading={r<2?"eager":"lazy"} decoding="async"/>
+              <img alt={photo.name} width={photo.width} height={photo.height} src={fast.previews[preview(photo)]||preview(photo)}
+                loading={r<3?"eager":"lazy"} decoding="async"/>
               <span>{photo.name} ↗</span>
             </button>
           </article>)}
@@ -141,7 +142,7 @@ function Collection({onClose}){
           setZoom(!zoom);
           requestAnimationFrame(()=>plane.scrollTo(zoom?0:2*x-rect.width/2,zoom?0:2*y-rect.height/2));
         }} aria-label={zoom?"Zoom out":"Zoom in"}>
-          <img src={active.src} alt={active.name} style={{backgroundImage:"url("+preview(active)+")"}}/>
+          <img src={active.src} alt={active.name} style={{backgroundImage:"url("+(fast.previews[preview(active)]||preview(active))+")"}}/>
         </button>
       </div>
       <footer>

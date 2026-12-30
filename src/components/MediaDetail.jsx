@@ -1,3 +1,5 @@
+import thumbs from "../data/thumbs.json";
+import fast from "../data/fast.json";
 import {useState,useLayoutEffect,useRef,useEffect} from "react";
 import {gsap} from "gsap";
 import {orbitalAll} from "../data/orbitalMedia";
@@ -40,7 +42,7 @@ function Reader({index}){
  },[]);
  const photo=(src,i)=><button key={src} className="folio-photo" aria-label={"Enlarge "+item.title+" image "+(i+1)}
   onClick={()=>{setLarge(src);zoom.current.showModal()}}>
-  <img src={src} loading={i?"lazy":"eager"} alt={item.title+(book?" artwork":" still")+" "+(i+1)}/><span>＋</span>
+  <img src={fast.previews[src]||src} style={{backgroundImage:"url("+thumbs[src]+")",backgroundSize:"cover"}} decoding="async" fetchPriority={i?"auto":"high"} alt={item.title+(book?" artwork":" still")+" "+(i+1)}/><span>＋</span>
  </button>;
  return <dialog className={"folio"+(book?" folio-book":"")} ref={panel} aria-labelledby="essay-title"
   onCancel={e=>{if(e.target===panel.current){e.preventDefault();location.hash="#orbit"}}}
@@ -66,6 +68,6 @@ function Reader({index}){
    <details><summary>Image credits</summary>{item.slug==="detroit-become-human"?"From Raj’s original Detroit gallery.":sources.map((url,i)=><a key={url} target="_blank" rel="noopener noreferrer" href={url}>{i+1}. {safeHost(url)} ↗ </a>)}{book&&sources.length===1&&" • Archive cover"}</details></div>
    <a className="folio-next" href={next.href}><small>Read next　/　{next.title}</small><strong>{next.description} ↗</strong></a>
   </article>
-  <dialog ref={zoom} className="folio-zoom" aria-label="Image viewer" onClick={()=>zoom.current.close()}><img src={large} alt={item.title}/><button>Close ×</button></dialog>
+  <dialog ref={zoom} className="folio-zoom" aria-label="Image viewer" onClick={()=>zoom.current.close()}><img style={{backgroundImage:"url("+fast.previews[large]+")",backgroundSize:"contain",backgroundRepeat:"no-repeat",backgroundPosition:"center"}} src={large} alt={item.title}/><button>Close ×</button></dialog>
  </dialog>
 }

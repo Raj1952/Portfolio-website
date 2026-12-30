@@ -106,14 +106,14 @@ export default function Bloom({ variant }) {
     covered=!!document.querySelector("dialog[open]");
     function refresh(){cancelAnimationFrame(raf);if(visible&&!covered)raf=requestAnimationFrame(draw)}
     // Paint the folded petals before the browser presents the hero.
-    renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));
+    renderer.setPixelRatio(Math.min(devicePixelRatio,1.35));
     renderer.setSize(el.clientWidth,el.clientHeight,false);
     start=last=performance.now();
     draw(start);
     const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh()});
     observer.observe(el);
     const resize=new ResizeObserver(()=>{
-      const ratio=Math.min(devicePixelRatio,1.65);
+      const ratio=Math.min(devicePixelRatio,1.35);
       const w=el.clientWidth,h=el.clientHeight;
       if (!w || !h || (el.width===Math.floor(w*ratio) && el.height===Math.floor(h*ratio))) return;
       renderer.setPixelRatio(ratio);

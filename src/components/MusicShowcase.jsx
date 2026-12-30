@@ -226,7 +226,7 @@ export default function MusicShowcase({onClose}) {
       onCancel={e=>{e.preventDefault();onClose()}} onKeyDown={handleKeyDown}>
       <audio
         ref={audioRef}
-        preload="none"
+        preload="metadata" src={activePreviewUrl||undefined}
         onPlay={()=>setIsPlaying(true)}
         onPause={()=>setIsPlaying(false)}
         onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
@@ -311,7 +311,7 @@ export default function MusicShowcase({onClose}) {
             {page==="Playlists" && spotifyPlaylists.map((pl,i)=>
               <div key={pl.id} className="music-item" data-active={i===playlistIdx}>
                 <button onClick={()=>choose(i)}>
-                  <small>{pad(i)}</small><img src={pl.cover} onError={hideBroken} alt=""/>
+                  <small>{pad(i)}</small><img loading="lazy" decoding="async" src={pl.cover} onError={hideBroken} alt=""/>
                   <span>{pl.name}<small>{pl.trackCount?pl.trackCount+" tracks":"Spotify recap"}</small></span>
                 </button>
                 <button className="heart" aria-label={"Save "+pl.name} aria-pressed={likedIds.has(pl.id)} onClick={()=>toggleLike(pl.id)}>{likedIds.has(pl.id)?"♥":"♡"}</button>
@@ -319,7 +319,7 @@ export default function MusicShowcase({onClose}) {
             {page==="Artists" && spotifyTopArtists.map(artist=>
               <div className="music-item" key={artist.url}>
                 <a href={artist.url} target="_blank" rel="noopener noreferrer">
-                  <small>{artist.rank}</small><img src={artist.image} alt="" onError={hideBroken}/>
+                  <small>{artist.rank}</small><img loading="lazy" decoding="async" src={artist.image} alt="" onError={hideBroken}/>
                   <span>{artist.name}</span> ↗
                 </a>
               </div>)}

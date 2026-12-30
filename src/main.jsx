@@ -20,6 +20,26 @@ import "./archive.css";
 import "./chapter-motion.css";
 import "./section-reveals.css";
 
+// Warm the game bundle after the first paint without running the game.
+if (!navigator.connection?.saveData && !/2g/.test(navigator.connection?.effectiveType || "")) {
+  window.addEventListener("load", () => {
+    const warm = async () => {
+      try {
+        const response = await fetch("/slipvault.html", {priority:"low"});
+        const html = await response.text();
+        for (const [,path] of html.matchAll(/(?:href|src)="(\/assets\/[^"]+\.(?:js|css))"/g)) {
+          const hint = document.createElement("link");
+          hint.rel = "prefetch";
+          hint.href = path;
+          document.head.append(hint);
+        }
+      } catch { /* Opening the game will retry normally. */ }
+    };
+    if (window.requestIdleCallback) window.requestIdleCallback(warm);
+    else setTimeout(warm, 1500);
+  }, {once:true});
+}
+
 const home = [document.title, document.querySelector('meta[name="description"]').content];
 const views = new Map([
   ['#art', ['Photography', 'Browse photographs by Rajvardhan Jagtap, from city streets to the night sky.']],

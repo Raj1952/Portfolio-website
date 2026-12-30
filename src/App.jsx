@@ -1,3 +1,4 @@
+import {lazy,Suspense} from "react";
 import {useSheetFallback} from "./useSheetFallback";
 import Footer from "./components/Footer";
 import { useState, useEffect, useRef } from "react";
@@ -8,10 +9,10 @@ import About from "./components/About.jsx";
 import Experience from "./components/Experience.jsx";
 import Projects from "./components/Projects.jsx";
 import Photography from "./components/Photography.jsx";
-import MusicShowcase from "./components/MusicShowcase";
+const MusicShowcase = lazy(() => import("./components/MusicShowcase.jsx"));
 import Interests from "./components/Interests.jsx";
-import OrbitalArchive from "./components/OrbitalArchive.jsx";
-import MediaDetail from "./components/MediaDetail.jsx";
+const OrbitalArchive = lazy(() => import("./components/OrbitalArchive.jsx"));
+const MediaDetail = lazy(() => import("./components/MediaDetail.jsx"));
 import PhotographyCollection from "./components/PhotographyCollection.jsx";
 import GameOverlay from "./game/GameOverlay.jsx";
 
@@ -78,11 +79,13 @@ export default function App() {
         />
         <Footer />
       </main>
-      <MediaDetail />
+      <Suspense fallback={null}>
+      {logActive && <MediaDetail />}
       <PhotographyCollection active={artActive} onClose={closeArt} />
       {musicOpen && <MusicShowcase onClose={closeOrbit} />}
       {orbitActive && <OrbitalArchive bookmark={archiveBookmark} onClose={closeOrbit} />}
 
+      </Suspense>
       {gameActive && <GameOverlay origin={gate} onQuit={() => setGate(null)} />}
     </>
   );

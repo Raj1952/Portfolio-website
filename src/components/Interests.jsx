@@ -1,9 +1,23 @@
+import {useEffect} from "react";
+import fast from "../data/fast.json";
 import FadeInSection from "./FadeInSection.jsx";
 
 
 import { spotifyProfile } from "../data/spotify.js";
 
 export default function Interests({ onOpenOrbit, onOpenMusic }) {
+  useEffect(()=>{
+    if(navigator.connection?.saveData)return;
+    const observer=new IntersectionObserver(entries=>{
+      if(!entries.some(entry=>entry.isIntersecting))return;
+      observer.disconnect();
+      import("./OrbitalArchive").catch(()=>{});
+      import("./MusicShowcase").catch(()=>{});
+      import("./MediaDetail").catch(()=>{});
+    },{rootMargin:"1100px"});
+    observer.observe(document.getElementById("beyond-work"));
+    return ()=>observer.disconnect();
+  },[]);
   return (
     <section id="beyond-work">
       <FadeInSection>
@@ -15,9 +29,9 @@ export default function Interests({ onOpenOrbit, onOpenMusic }) {
           <div className="bw-portal-grid">
             <button type="button" className="bw-portal-card bw-portal-card--orbit" onClick={onOpenOrbit}>
               <div className="bw-portal-preview" aria-hidden="true">
-                <img src="/media/covers/game-clair-obscur-expedition-33.jpg" alt="" className="bw-fan-1" />
-                <img src="/media/covers/anime-frieren-beyond-journey-s-end.jpg" alt="" className="bw-fan-2" />
-                <img src="/media/covers/manga-chainsaw-man.jpg" alt="" className="bw-fan-3" />
+                <img loading="lazy" src={fast.previews["/media/covers/game-clair-obscur-expedition-33.jpg"]||"/media/covers/game-clair-obscur-expedition-33.jpg"} alt="" className="bw-fan-1" />
+                <img loading="lazy" src={fast.previews["/media/covers/anime-frieren-beyond-journey-s-end.jpg"]||"/media/covers/anime-frieren-beyond-journey-s-end.jpg"} alt="" className="bw-fan-2" />
+                <img loading="lazy" src={fast.previews["/media/covers/manga-chainsaw-man.jpg"]||"/media/covers/manga-chainsaw-man.jpg"} alt="" className="bw-fan-3" />
               </div>
               <div className="bw-portal-body">
                 <span className="bw-portal-kicker">
@@ -32,7 +46,7 @@ export default function Interests({ onOpenOrbit, onOpenMusic }) {
             <button type="button" className="bw-portal-card bw-portal-card--music" onClick={onOpenMusic}>
               <div className="bw-portal-preview" aria-hidden="true">
                 <div className="bw-vinyl-peek">
-                  <img src={spotifyProfile.avatar} alt="" />
+                  <img loading="lazy" src={spotifyProfile.avatar} alt="" />
                 </div>
               </div>
               <div className="bw-portal-body">

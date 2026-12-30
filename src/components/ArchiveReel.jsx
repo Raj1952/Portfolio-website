@@ -1,3 +1,5 @@
+import thumbs from "../data/thumbs.json";
+import fast from "../data/fast.json";
 import { useLayoutEffect, useRef } from "react";
 import {arcSpeed,projection,lensFor,radiusFor,pitch} from "./ArchiveFlight";
 import { animate, stagger } from "animejs";
@@ -38,7 +40,7 @@ export default function ArchiveReel({items, index, onIndex, onRead, playing, red
           if(!card.hidden)card.hidden=true;
           return;
         }
-        card.hidden=false;
+        if(card.hidden)card.hidden=false;
         // Interpolate both projections around the same selected cover.
         const fan=Math.max(-4.43,Math.min(4.43,d));
         const focal=lensFor(span,height);
@@ -212,7 +214,7 @@ export default function ArchiveReel({items, index, onIndex, onRead, playing, red
           if(e.detail&&controls.current?.blocked())return;
           if(i===index)onRead(item);else controls.current?.select(i);
         }}>
-        <span><img src={item.cover} draggable="false" alt="" decoding="async"/></span>
+        <span><img style={{backgroundImage:"url("+thumbs[item.cover]+")",backgroundSize:"cover"}} src={Math.abs(distance(i-index,items.length))<=3 ? fast.previews[item.cover]||item.cover : thumbs[item.cover]||item.cover} fetchPriority={i===index?"high":"auto"} draggable="false" alt="" decoding="async"/></span>
       </button>)}
   </div>;
 }

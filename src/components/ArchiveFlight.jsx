@@ -1,3 +1,4 @@
+import thumbs from "../data/thumbs.json";
 import {useLayoutEffect,useRef} from "react";
 
 const clamp=x=>Math.max(0,Math.min(1,x));
@@ -87,7 +88,7 @@ export default function ArchiveFlight({items,index,finish}){
     {Array.from({length:18},(_,i)=>{
       const offset=i-9;
       const item=items[(index+offset+items.length*2)%items.length];
-      return <div key={i} className="flight-card"><img alt="" src={item.cover} draggable="false"/></div>
+      return <div key={i} className="flight-card"><img alt="" src={thumbs[item.cover]||item.cover} draggable="false"/></div>
     })}
     <button type="button" onClick={finish} className="flight-skip">Skip ↗</button>
   </div>;
