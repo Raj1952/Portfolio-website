@@ -1,4 +1,4 @@
-import {warm} from "./warmMedia";
+import {warm,retryImage} from "./warmMedia";
 import fast from "../data/fast.json";
 import {useEffect,useLayoutEffect,useMemo,useRef,useState} from "react";
 import proofs from "../data/proofs.json";
@@ -89,7 +89,7 @@ function Collection({onClose}){
     <div className="diary-scroll" ref={scroll} inert={!!selection}>
       <header className="diary-bar">
         <button onClick={onClose} aria-label="Back to photography"><span>←</span> Back</button>
-        <a href="#photography" aria-label="Rajvardhan Jagtap photography"><img width="38" height="38" src="/rj.svg" alt=""/></a>
+        <a href="#photography" aria-label="Rajvardhan Jagtap photography"><img onError={retryImage} width="38" height="38" src="/rj.svg" alt=""/></a>
       </header>
       <div className="diary-heading">
         <h1>Photo diary<sup>({pad(photos.length)})</sup></h1>
@@ -115,7 +115,7 @@ function Collection({onClose}){
               previous.current=e.currentTarget;
               setSelection({photos,index:photos.indexOf(photo)});
             }}>
-              <img alt={photo.name} width={photo.width} height={photo.height} src={fast.previews[preview(photo)]||preview(photo)}
+              <img onError={retryImage} alt={photo.name} width={photo.width} height={photo.height} src={fast.previews[preview(photo)]||preview(photo)}
                 srcSet={fast.previews[preview(photo)] && photo.width>520
                   ? `${fast.previews[preview(photo)]} ${Math.round(Math.min(520,580*photo.width/photo.height))}w, ${preview(photo)} ${photo.width}w`
                   : undefined}
@@ -152,7 +152,7 @@ function Collection({onClose}){
           setZoom(!zoom);
           requestAnimationFrame(()=>plane.scrollTo(zoom?0:2*x-rect.width/2,zoom?0:2*y-rect.height/2));
         }} aria-label={zoom?"Zoom out":"Zoom in"}>
-          <img src={active.src} alt={active.name}/>
+          <img onError={retryImage} src={active.src} alt={active.name}/>
         </button>
       </div>
       <footer>

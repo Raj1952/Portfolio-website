@@ -1,4 +1,4 @@
-import {warmEssay,warm} from "./warmMedia";
+import {warmEssay,warm,retryImage} from "./warmMedia";
 import fast from "../data/fast.json";
 import {useState,useLayoutEffect,useRef,useEffect} from "react";
 import {gsap} from "gsap";
@@ -42,12 +42,12 @@ function Reader({index}){
  },[]);
  const photo=(src,i)=><button key={src} className="folio-photo" onPointerEnter={()=>warm(src)} aria-label={"Enlarge "+item.title+" image "+(i+1)}
   onClick={()=>{setLarge(src);zoom.current.showModal()}}>
-  <img src={fast.previews[src]||src} style={{aspectRatio:fast.sizes?.[src]}} decoding="async" fetchPriority={i?"auto":"high"} alt={item.title+(book?" artwork":" still")+" "+(i+1)}/><span>＋</span>
+  <img onError={retryImage} src={fast.previews[src]||src} style={{aspectRatio:fast.sizes?.[src]}} decoding="async" fetchPriority={i?"auto":"high"} alt={item.title+(book?" artwork":" still")+" "+(i+1)}/><span>＋</span>
  </button>;
  return <dialog className={"folio"+(book?" folio-book":"")} ref={panel} aria-labelledby="essay-title"
   onCancel={e=>{if(e.target===panel.current){e.preventDefault();location.hash="#orbit"}}}
   onScroll={e=>{const el=e.currentTarget;meter.current.style.transform="scaleX("+el.scrollTop/Math.max(1,el.scrollHeight-el.clientHeight)+")"}}>
-  <div className="folio-bar"><a href="#orbit">← Story archive</a><a className="folio-mark" href="#beyond-work" aria-label="Back to portfolio"><img src="/rj.svg" width="32" height="32" alt=""/></a><span>{book?format:categoryLabels[item.category]||item.category}　{String(index+1).padStart(2,"0")} / {orbitalAll.length}</span><i ref={meter}/></div>
+  <div className="folio-bar"><a href="#orbit">← Story archive</a><a className="folio-mark" href="#beyond-work" aria-label="Back to portfolio"><img onError={retryImage} src="/rj.svg" width="32" height="32" alt=""/></a><span>{book?format:categoryLabels[item.category]||item.category}　{String(index+1).padStart(2,"0")} / {orbitalAll.length}</span><i ref={meter}/></div>
   <article>
    <div className="folio-lead">
     <div className="folio-title"><b>{item.title}</b><h1 id="essay-title">{item.description}</h1>
@@ -68,6 +68,6 @@ function Reader({index}){
    <details><summary>Image credits</summary>{item.slug==="detroit-become-human"?"From Raj’s original Detroit gallery.":sources.map((url,i)=><a key={url} target="_blank" rel="noopener noreferrer" href={url}>{i+1}. {safeHost(url)} ↗ </a>)}{book&&sources.length===1&&" • Archive cover"}</details></div>
    <a className="folio-next" onPointerEnter={()=>warmEssay(next.slug)} onFocus={()=>warmEssay(next.slug)} href={next.href}><small>Read next　/　{next.title}</small><strong>{next.description} ↗</strong></a>
   </article>
-  <dialog ref={zoom} className="folio-zoom" aria-label="Image viewer" onClick={()=>zoom.current.close()}>{large && <img key={large} src={large} style={{backgroundImage:"url("+fast.previews[large]+")",backgroundSize:"contain",backgroundRepeat:"no-repeat",backgroundPosition:"center"}}  alt={item.title}/> }<button>Close ×</button></dialog>
+  <dialog ref={zoom} className="folio-zoom" aria-label="Image viewer" onClick={()=>zoom.current.close()}>{large && <img onError={retryImage} key={large} src={large} style={{backgroundImage:"url("+fast.previews[large]+")",backgroundSize:"contain",backgroundRepeat:"no-repeat",backgroundPosition:"center"}}  alt={item.title}/> }<button>Close ×</button></dialog>
  </dialog>
 }

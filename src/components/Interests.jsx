@@ -4,7 +4,7 @@ import posters from "../data/posters.json";
 import FadeInSection from "./FadeInSection.jsx";
 
 
-import {warm} from "./warmMedia";
+import {warm,retryImage} from "./warmMedia";
 import { spotifyPlaylists,spotifyProfile } from "../data/spotify.js";
 
 export default function Interests({ onOpenOrbit, onOpenMusic }) {
@@ -34,9 +34,9 @@ export default function Interests({ onOpenOrbit, onOpenMusic }) {
           <div className="bw-portal-grid">
             <button type="button" className="bw-portal-card bw-portal-card--orbit" onClick={onOpenOrbit}>
               <div className="bw-portal-preview" aria-hidden="true">
-                <img loading="lazy" src={posters["/media/covers/game-clair-obscur-expedition-33.jpg"]||"/media/covers/game-clair-obscur-expedition-33.jpg"} alt="" className="bw-fan-1" />
-                <img loading="lazy" src={posters["/media/covers/anime-frieren-beyond-journey-s-end.jpg"]||"/media/covers/anime-frieren-beyond-journey-s-end.jpg"} alt="" className="bw-fan-2" />
-                <img loading="lazy" src={posters["/media/covers/manga-chainsaw-man.jpg"]||"/media/covers/manga-chainsaw-man.jpg"} alt="" className="bw-fan-3" />
+                <img onError={retryImage} loading="lazy" src={posters["/media/covers/game-clair-obscur-expedition-33.jpg"]||"/media/covers/game-clair-obscur-expedition-33.jpg"} alt="" className="bw-fan-1" />
+                <img onError={retryImage} loading="lazy" src={posters["/media/covers/anime-frieren-beyond-journey-s-end.jpg"]||"/media/covers/anime-frieren-beyond-journey-s-end.jpg"} alt="" className="bw-fan-2" />
+                <img onError={retryImage} loading="lazy" src={posters["/media/covers/manga-chainsaw-man.jpg"]||"/media/covers/manga-chainsaw-man.jpg"} alt="" className="bw-fan-3" />
               </div>
               <div className="bw-portal-body">
                 <span className="bw-portal-kicker">
@@ -51,7 +51,7 @@ export default function Interests({ onOpenOrbit, onOpenMusic }) {
             <button type="button" className="bw-portal-card bw-portal-card--music" onClick={onOpenMusic}>
               <div className="bw-portal-preview" aria-hidden="true">
                 <div className="bw-vinyl-peek">
-                  <img loading="lazy" src={spotifyProfile.avatar} alt="" />
+                  <img onError={retryImage} loading="lazy" src={spotifyProfile.avatar} alt="" />
                 </div>
               </div>
               <div className="bw-portal-body">

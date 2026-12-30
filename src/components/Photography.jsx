@@ -1,4 +1,4 @@
-import {warm} from "./warmMedia";
+import {warm,retryImage} from "./warmMedia";
 import frames from "../data/frameList.json";
 import fast from "../data/fast.json";
 import { useRef, useState, useEffect } from "react";
@@ -55,7 +55,7 @@ export default function Photography() {
               if(pos)setIndex(i);
               else {setViewing(true);dialog.current.showModal();}
             }}>
-            <img draggable="false" loading="lazy" src={"/film/"+i+".webp"} alt={captions[i]}/>
+            <img onError={retryImage} draggable="false" loading="lazy" src={"/film/"+i+".webp"} alt={captions[i]}/>
           </button>
         })}
       </div>
@@ -69,7 +69,7 @@ export default function Photography() {
         if(e.key==="ArrowLeft") move(-1);
       }} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
         <button className="dismiss" onClick={()=>dialog.current.close()} aria-label="Close photograph">×</button>
-        {viewing && <img src={photos[index].src} alt={captions[index]}/>}
+        {viewing && <img onError={retryImage} src={photos[index].src} alt={captions[index]}/>}
         <div><button aria-label="Previous photograph" onClick={()=>move(-1)}>←</button>
           <span aria-live="polite">{index+1} / {photos.length}</span>
           <button aria-label="Next photograph" onClick={()=>move(1)}>→</button>

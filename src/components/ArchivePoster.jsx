@@ -1,5 +1,5 @@
 import posters from "../data/posters.json";
-import {warm} from "./warmMedia";
+import {warm,retryImage} from "./warmMedia";
 import {orbitalHighlights,orbitalAll} from "../data/orbitalMedia";
 
 const first = new Set(orbitalHighlights.map(item=>item.id));
@@ -23,5 +23,5 @@ export default function ArchivePoster({item,priority="auto",loading="eager"}){
   return <img alt="" draggable="false" decoding="async" loading={loading}
     fetchPriority={priority} src={posters[src]||src}
     onLoad={e=>e.currentTarget.classList.add("ready")}
-    onError={e=>{if(e.currentTarget.getAttribute("src")!==src)e.currentTarget.src=src}}/>;
+    data-original={src} onError={retryImage}/>;
 }
