@@ -1,0 +1,61 @@
+.content .endpaper{background:#c72e1b;color:#fff8e8;margin-top:0;overflow:clip;font:500 16px/1.4 "DM Sans",sans-serif;text-align:left;position:relative}
+.end-inner{width:min(calc(100% - 2 * var(--gutter)),1550px);margin:auto}
+.endpaper a,.endpaper button{color:inherit;cursor:pointer}
+.endpaper button{font:inherit;background:none;border:0;padding:0}
+.endpaper :focus-visible{outline:3px dashed currentColor;outline-offset:5px}
+.end-invite,.letter-contact{display:flex;align-items:center;justify-content:space-between}
+.end-invite{padding:clamp(54px,7vw,112px) 0}
+.endpaper .letter-title{display:flex;align-items:center;gap:.12em;font:400 min(14.3vw,238px)/1 Anton,sans-serif;text-transform:uppercase;letter-spacing:-.012em}
+.letter-title span{font:400 .93em/1 Arial;transition:transform .4s}
+
+.letter-contact{justify-content:flex-start;gap:1.4vw;margin-top:2.4vw}
+.letter-address{font-size:clamp(16px,2.2vw,38px);letter-spacing:-.04em}
+.letter-contact button,.endpaper .end-up{border:1px solid;border-radius:50px;padding:12px 18px;font-size:14px;transition:background .2s,color .2s;white-space:nowrap}
+.letter-contact button:hover,.endpaper .end-up:hover{background:#fff8e8;color:#c72e1b}
+.endpaper .bud{position:relative;width:24%;aspect-ratio:1;rotate:8deg}
+.bud img{width:100%;display:block;filter:brightness(0) invert(1) sepia(.2)}
+.bud-eyes{position:absolute;inset:20%;border-radius:50%;display:flex;gap:10%;justify-content:center;align-items:center}
+.bud-eyes i{background:#19171b;width:16%;height:42%;border-radius:100%}
+.end-index{border-top:1px solid #fff8e890;display:grid;grid-template-columns:2fr 1fr 1fr auto;padding:36px 0 50px;align-items:start;gap:24px}
+.end-index strong{font:400 clamp(32px,4vw,70px)/1 Anton,sans-serif;letter-spacing:0;text-transform:uppercase}
+.end-index div{display:grid;justify-items:start;gap:8px}
+.end-index small{font:12px monospace;text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px}
+.end-index div a:hover,.letter-address:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:720px){
+ .end-index{grid-template-columns:1fr 1fr;font-size:15px}
+ .end-index .end-up{grid-area:1/2;justify-self:end}
+ .end-invite{position:relative;display:block;padding:48px 0 32px}
+ .endpaper .bud{position:absolute;right:0;top:calc(48px - 4vw);width:23%}
+ .letter-contact{justify-content:space-between;margin-top:36px;flex-wrap:wrap;gap:10px}
+ .letter-contact button{padding:12px;font-size:13px}
+ .endpaper .letter-title{font-size:14vw;width:max-content}
+}
+@media(prefers-reduced-motion:reduce){.letter-title:hover span{transform:none}}
+
+.endpaper .letter-title{width:max-content;overflow:hidden}
+.letter-title b{display:block;position:relative;font:inherit;transition:transform .56s cubic-bezier(.22,.85,.23,1)}
+.letter-title i{position:absolute;top:100%;left:0;white-space:nowrap;font:inherit;color:#ffe687;transform:scaleX(.93);transform-origin:left}
+.endpaper .letter-title:is(:hover,:focus-visible){color:#fff8e8}
+.letter-title:is(:hover,:focus-visible) b{transform:translateY(-100%)}
+.letter-title:is(:hover,:focus-visible) span{transform:rotate(45deg);color:#ffe687}
+.bud-head,.bud-bounce{display:block;position:absolute;inset:0}
+.bud-bounce{transform-origin:center bottom}
+.bud-smile{position:absolute;top:65%;left:42%;width:16%;height:7%;border:solid #19171b;border-width:0 0 clamp(2px,.35vw,7px);border-radius:0 0 100px 100px;transition:scale .38s}
+.bud:is(:hover,:focus-visible) .bud-smile,.end-invite:has(.letter-title:is(:hover,:focus-visible)) .bud-smile{scale:1.55 1.4}
+@media(prefers-reduced-motion:no-preference){
+ .bud-head{animation:bud-float 4s ease-in-out infinite}
+ .bud img{transition:scale .55s cubic-bezier(.2,1.65,.45,1)}
+ .bud:is(:hover,:focus-visible) img{scale:1.09}
+ @keyframes bud-float{50%{translate:0 -4%}}
+}
+@media(prefers-reduced-motion:reduce){
+ .letter-title b,.letter-title span,.bud-smile{transition:none}
+}
+
+@supports (animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+  .endpaper{view-timeline-name:--contact-reveal}
+  .end-inner{animation:contact-reveal linear both;animation-timeline:--contact-reveal;animation-range:entry 0% entry 100%}
+  @keyframes contact-reveal{from{transform:translateY(max(-87%,-87dvh))}to{transform:translateY(0)}}
+ }
+}

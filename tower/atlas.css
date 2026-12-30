@@ -1,0 +1,100 @@
+/* The map is a continuous sheet. Only the memory journal scrolls independently. */
+#app #map-overlay {
+  padding:0;
+  background:#0d1018;
+  backdrop-filter:none;
+}
+#app #map-overlay .map-sheet{
+  --paper:#eee5d6;
+  --brass:#e8c282;
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr);
+  width:100%;height:100%;max-width:none;max-height:none;
+  padding:clamp(16px,3.5vh,46px) clamp(18px,4vw,88px);
+  border:0;box-shadow:none;overflow:hidden;
+  background:radial-gradient(ellipse at 34% 46%,#262333 0%,transparent 64%),
+             radial-gradient(ellipse at 94% 90%,#201a24,transparent 55%),#0e1019;
+  color:var(--paper);
+}
+#map-overlay .corner{display:none}
+#app #map-overlay .sheet-head{
+  border:0;display:flex;align-items:center;flex-wrap:nowrap;
+  gap:10px;margin:0 0 clamp(8px,2vh,24px);padding:0;
+}
+#app #map-overlay .sheet-head:after{
+  content:'';flex:1;height:1px;
+  background:linear-gradient(to right,#e4be7e70,transparent);margin-left:1.6vw;
+}
+#map-overlay .sheet-head-actions{order:2}
+#app #map-overlay .sheet-eyebrow{
+  display:block;text-transform:uppercase;color:var(--brass);margin:0 0 6px;
+  font:600 11px/1.3 var(--font-sans);letter-spacing:.16em;
+}
+#app #map-overlay h2{
+  font:500 clamp(24px,4.6vh,58px)/1.1 Cinzel,Georgia,serif;
+  letter-spacing:.065em;margin:0;color:#fff5e5;
+}
+#app #map-overlay .icon-close{
+  border-radius:50%;width:42px;height:42px;color:var(--brass);font:400 18px var(--font-sans);
+  background:transparent;border:1px solid #d9c39555;transition:background .2s,color .2s
+}
+#app #map-overlay .icon-close:hover{background:var(--paper);color:#16101b}
+#app #map-overlay .atlas-layout{
+  min-height:0;align-items:stretch;grid-template-columns:minmax(0,1fr) clamp(240px,21vw,380px);
+  gap:clamp(20px,4vw,80px)
+}
+#map-overlay .atlas-chart-col{
+  display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;
+}
+#map-overlay .map-canvas-wrap{min-height:0;position:relative;background:none;border:0;overflow:hidden}
+#app #map-overlay #map-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;max-height:none;min-width:0}
+#app #map-overlay .map-legend{
+  margin:1vh 0 0;justify-content:center;gap:8px 24px;
+  color:#e8dfd6;font-size:clamp(12px,1vw,16px)
+}
+#map-overlay .map-legend span{gap:9px}
+#app #map-overlay .map-stats{
+  margin:4px 0 0;width:100%;justify-content:center;letter-spacing:.025em;
+  color:var(--brass);font-size:clamp(12px,1vw,16px);font-variant-numeric:tabular-nums
+}
+#app #map-overlay .memories-drawer{
+  min-height:0;max-height:100%;border:0;padding:0 12px 0 0;align-self:center;
+  scrollbar-color:#dec18b44 transparent;scrollbar-width:thin
+}
+#map-overlay .drawer-head{border:0;margin:0;padding-bottom:clamp(12px,2.6vh,34px)}
+#map-overlay .drawer-title{font:500 clamp(17px,1.33vw,26px)/1.2 Cinzel,serif;color:var(--paper);letter-spacing:.035em}
+#map-overlay .drawer-sub{font:500 13px/1.5 var(--font-sans);color:var(--brass);margin-top:6px}
+#map-overlay .memories-list{gap:0}
+#map-overlay .memory-entry{position:relative;padding:0 0 clamp(14px,3.4vh,40px) 1px;background:none;border:0;opacity:1}
+#map-overlay .memory-entry:not(:last-child):after{
+  content:'';position:absolute;left:5px;top:21px;bottom:0;width:1px;
+  background:linear-gradient(#f1d59d50,#f1d59d18);
+}
+#map-overlay .memory-entry:last-child{padding-bottom:4px}
+#map-overlay .memory-entry-head{gap:13px;align-items:flex-start;margin:0}
+#map-overlay .memory-diamond{width:8px;height:8px;margin-top:6px;box-shadow:0 0 10px #ffcf7360}
+#map-overlay .locked .memory-diamond{border-color:#c3a77388;box-shadow:none}
+#map-overlay .memory-title{font:500 clamp(15px,1.15vw,22px)/1.3 Georgia,serif;text-transform:none;letter-spacing:0;color:#fff2d6}
+#map-overlay .locked .memory-title{color:#ccc5c3}
+#map-overlay .memory-loc{font:500 10px/1.4 var(--font-sans);letter-spacing:.1em;margin:4px 0 0 21px;color:#d0b388}
+#map-overlay .memory-lines{font:italic clamp(13px,1vw,17px)/1.5 Georgia,serif;margin:8px 0 0 21px;color:#e0d9cf}
+@media(max-width:960px){
+  #app #map-overlay .atlas-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+  #app #map-overlay .show-memories .atlas-chart-col{display:none}
+  #app #map-overlay .memories-drawer{align-self:stretch}
+  #app #map-overlay .sheet-head:after{display:none}
+  #app #map-overlay .sheet-head{justify-content:space-between}
+  #app #map-overlay #btn-memories-toggle{border:0;color:var(--brass);padding:6px;letter-spacing:0;font:500 13px var(--font-sans)}
+  #app #map-overlay .sheet-eyebrow{font-size:9px;letter-spacing:.07em}
+  #app #map-overlay h2{font-size:clamp(16px,4.6vw,24px)}
+  #app #map-overlay .map-legend{gap:6px 13px}
+}
+@media(max-width:680px) and (orientation:portrait){
+  #app #map-overlay .map-canvas-wrap{overflow:auto;scrollbar-width:thin;scrollbar-color:#dfbf8666 transparent;touch-action:pan-x}
+  #app #map-overlay #map-canvas{min-width:min(770px,105dvh)}
+}
+@media(max-height:500px){
+  #app #map-overlay .map-sheet{padding:8px 16px}
+  #app #map-overlay .sheet-eyebrow{display:none}
+  #app #map-overlay .map-legend,#app #map-overlay .map-stats{margin:0;font-size:11px}
+}

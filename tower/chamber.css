@@ -1,0 +1,174 @@
+/* A single 24 × 14 game aperture, framed by two reserved instrument rows. */
+#app {
+  background:#111115;
+  --rail:54px;
+  --foot:46px;
+  --gutter:12px;
+  --width:min(calc(100vw - 2 * var(--gutter)),calc((100dvh - var(--rail) - var(--foot) - 2 * var(--gutter)) * 12 / 7));
+  --height:calc(var(--width) * 7 / 12);
+  --start:calc((100dvh - var(--rail) - var(--height) - var(--foot)) * .5);
+  --edge:calc((100vw - var(--width)) * .5);
+  --brass:#b99b66;
+}
+#game-canvas,#vault-nav,#hud .hud-top-right{
+  inset:auto;
+  left:var(--edge);
+  width:var(--width);
+  max-width:none;
+  outline:1px solid #826f50;
+}
+#game-canvas {top:calc(var(--start) + var(--rail));height:var(--height)}
+#vault-nav,#hud .hud-top-right{
+  background:#1b191e;
+  padding:0 clamp(10px,1.3vw,21px);
+  gap:clamp(6px,1vw,18px);
+  text-shadow:none;
+  align-items:center;
+  color:#fcf5e6;
+}
+#vault-nav{top:var(--start);height:var(--rail);container-type:inline-size}
+#vault-nav .nav-icon-btn,#vault-nav .nav-link{
+  height:34px;border:0;background:transparent;color:#f6eedf;
+  font:550 14px/1 var(--font-sans);text-transform:none;letter-spacing:0;
+  padding:0 4px;text-shadow:none;gap:7px;white-space:nowrap;
+}
+#vault-nav .nav-link{padding-right:16px;border-right:1px solid #51473a}
+#vault-nav button:hover,#vault-nav button:focus-visible{color:#ffdb83;background:#ffffff0d}
+#vault-nav kbd{font-size:11px;letter-spacing:.04em;color:#dbbc81}
+#vault-nav .hud-top-left{
+  position:static;gap:clamp(6px,.88vw,15px);flex-wrap:nowrap;text-shadow:none;
+  font-variant-numeric:tabular-nums;
+}
+#vault-nav .hud-readout{font:600 14px/1 var(--font-sans);letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+#vault-nav .hud-sep{display:none}
+#vault-nav .timer-readout{border-left:1px solid #51473a;padding-left:14px;margin:0;color:#ffdb87}
+#vault-nav .hud-readout:before{color:#e2d6c3}
+#hud .hud-top-right{
+  top:calc(var(--start) + var(--rail) + var(--height));
+  height:var(--foot);flex-direction:row;align-items:center;text-align:left;padding-right:96px;
+}
+#hud .hud-location{font:600 15px/1.1 var(--font-sans);letter-spacing:0;text-transform:none;white-space:nowrap}
+#hud .hud-objective{font:450 15px/1.2 var(--font-sans);letter-spacing:0;color:#f2d59d;border-left:1px solid #65523e;padding-left:15px}
+#hud .hud-bottom-right{top:calc(var(--start) + var(--rail) + var(--height));height:var(--foot);bottom:auto;right:calc(var(--edge) + 16px)}
+#hud .ach-toast{position:absolute;bottom:calc(100% + 12px);right:12px;top:auto}
+#hud .bottom-toast{bottom:calc(var(--start) + var(--foot) + 10px)}
+@container (max-width:1060px){
+  #vault-nav kbd{display:none}
+}
+@container (max-width:915px){
+  #vault-nav .hud-readout::before{display:none}
+}
+@container (max-width:760px){
+  #vault-nav .nav-label,#vault-nav .hud-readout::before{display:none}
+  #vault-nav .nav-icon-btn{padding:0;min-width:24px;min-height:26px}
+  #vault-nav .nav-link{padding-right:6px;font-size:13px}
+  #vault-nav .hud-readout{font-size:12px;gap:4px}
+  #vault-nav .timer-readout{padding-left:6px}
+}
+@media(max-height:600px) and (orientation:landscape){
+  #app{--rail:38px;--foot:35px;--gutter:3px}
+  #vault-nav{gap:4px;padding-inline:6px}
+  #hud .hud-location{display:none}
+  #hud .hud-objective{padding:0;border:0;font-size:12px}
+}
+@media(max-width:720px) and (orientation:portrait){
+  #app{--rail:82px;--foot:70px;--gutter:6px}
+}
+@media(orientation:portrait){
+@container(max-width:495px){
+  #vault-nav .hud-top-left{position:absolute;inset:auto 0 6px;justify-content:center;gap:12px}
+  #vault-nav .nav-icon-btn,#vault-nav .nav-link{align-self:flex-start;margin-top:4px;min-width:32px}
+}
+}
+@media(max-width:720px) and (orientation:portrait){
+  #vault-nav{padding-top:4px}
+  #vault-nav .hud-top-left{bottom:14px}
+  #hud .hud-top-right{flex-direction:column;justify-content:center;align-items:flex-start;gap:3px;padding-right:60px}
+  #hud .hud-objective{padding:0;border:none;font-size:13px}
+}
+@media(max-height:385px) and (orientation:landscape){
+  #vault-nav .hud-top-left{position:static;gap:5px}
+  #vault-nav .nav-icon-btn{min-width:22px}
+  #vault-nav .nav-link{font-size:0}
+  #vault-nav .nav-link:after{content:'←';font-size:20px}
+  #vault-nav #hud-deaths{display:none}
+}
+.practice-vignette{padding:0;background:#221b2d;gap:0;overflow:hidden;border:1px solid #231c2e}
+.practice-label,.practice-meta{display:flex;align-items:center;justify-content:space-between}
+.practice-label{font:600 15px var(--font-sans);letter-spacing:.01em;color:#fff5de;padding:14px 20px 7px}
+.practice-score{color:#ffda75;font:600 15px monospace;display:inline-flex;gap:8px;align-items:center}
+.practice-score:before{content:'';height:10px;width:10px;border:3px solid #ffcb59;border-radius:50%;background:#673952}
+.practice-frame{height:clamp(220px,38dvh,340px);border:none}
+.practice-grain{display:none}
+.practice-meta{padding:16px 22px 20px;background:#e4dff6;border-top:1px solid #211927}
+.practice-hint{font-weight:500;color:#302839;transition:color .28s ease}
+.practice-meta.is-ready .practice-hint{color:#1b1623;font-weight:600}
+.practice-score.is-ready{color:#fff3b0}
+.practice-score.is-ready:before{background:#ffcb59;border-color:#fff5de}
+
+/* 10-coin clear celebration — SlipvaultGate-caliber invitation on Begin run / Continue */
+.title-actions .sv-cta{position:relative;overflow:visible;isolation:isolate}
+.title-actions .sv-cta .cta-sheen{
+  position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:0;
+}
+.title-actions .sv-cta .cta-sheen:before{
+  content:'';position:absolute;top:-20%;left:-55%;width:42%;height:140%;
+  background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.72) 50%,transparent 100%);
+  transform:skewX(-18deg) translateX(0);opacity:0;
+}
+.title-actions .sv-cta > span,.title-actions .sv-cta > .cta-arrow{position:relative;z-index:1}
+.title-actions .sv-cta.is-ready{
+  box-shadow:0 10px 28px rgba(255,203,40,.42),0 0 0 2px #19171b;
+}
+.title-actions .sv-cta.is-ready:after{
+  content:'';position:absolute;inset:-2px;border-radius:inherit;
+  border:2px solid #ffcb28;opacity:0;pointer-events:none;
+  animation:cta-beacon 3.8s cubic-bezier(.16,.84,.3,1) infinite;
+}
+.title-actions .sv-cta.is-ready .cta-sheen:before{
+  animation:cta-sheen-sweep .78s cubic-bezier(.22,.82,.26,1) .08s 1 both;
+}
+.title-actions .sv-cta.is-ready .cta-arrow{
+  animation:cta-arrow-nudge 1.6s cubic-bezier(.34,1.56,.64,1) .18s infinite;
+}
+@keyframes cta-beacon{
+  0%{transform:scale(1);opacity:.82}
+  28%{transform:scale(1.18,1.38);opacity:0}
+  100%{transform:scale(1.18,1.38);opacity:0}
+}
+@keyframes cta-sheen-sweep{
+  0%{opacity:0;transform:skewX(-18deg) translateX(0)}
+  20%{opacity:1}
+  100%{opacity:0;transform:skewX(-18deg) translateX(460%)}
+}
+@keyframes cta-arrow-nudge{
+  0%,55%,100%{transform:translateX(0)}
+  22%{transform:translateX(5px)}
+  38%{transform:translateX(2px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .title-actions .sv-cta.is-ready:after,
+  .title-actions .sv-cta.is-ready .cta-sheen:before,
+  .title-actions .sv-cta.is-ready .cta-arrow{animation:none}
+  .title-actions .sv-cta.is-ready:after{opacity:.55;transform:scale(1.06,1.12)}
+}
+@media(max-width:700px),(max-height:600px){
+ .practice-frame{height:clamp(142px,23dvh,210px)}
+ .practice-label{padding:9px 12px 3px;font-size:13px}
+ .practice-meta{padding:10px 12px 14px}
+ .practice-hint{font-size:13px}
+}
+@media(max-height:490px) and (orientation:landscape){
+ .practice-frame{height:38dvh}
+ .practice-meta{padding:6px 10px 10px}
+}
+
+@media (pointer:coarse) and (orientation:portrait) {
+  #app {--width:min(calc(100vw - 2 * var(--gutter)),calc((100dvh - var(--rail) - var(--foot) - 186px) * 12 / 7));--start:max(12px,calc((100dvh - var(--rail) - var(--height) - var(--foot) - 140px) * .5))}
+  #hud .bottom-toast{bottom:calc(100% - var(--start) - var(--rail) - var(--height) + 8px)}
+}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:600px){
+ #app{--width:min(calc(100vw - 2 * min(142px,18vw)),calc((100dvh - var(--rail) - var(--foot) - 2 * var(--gutter)) * 12 / 7))}
+ .touch-controls{grid-template-columns:repeat(3,min(40px,5vw));grid-template-rows:repeat(3,min(40px,5vw));gap:2px;left:4px}
+ .touch-controls .t-btn{width:100%;height:100%;min-width:0}
+}

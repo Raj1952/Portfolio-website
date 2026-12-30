@@ -1,0 +1,367 @@
+{
+  "main1-jpg": {
+    "src": "/media/Pictures/main1.jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "main2-jpg": {
+    "src": "/media/Pictures/main2.jpg",
+    "width": 788,
+    "height": 1400
+  },
+  "main3-webp": {
+    "src": "/media/Pictures/main3.webp",
+    "width": 788,
+    "height": 1400
+  },
+  "main3-5.jpg": {
+    "src": "/media/Pictures/main3.5.jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "main4-jpg": {
+    "src": "/media/Pictures/main4.jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "main5-jpg": {
+    "src": "/media/Pictures/main5.jpg",
+    "width": 788,
+    "height": 1400
+  },
+  "main6-jpg": {
+    "src": "/media/Pictures/main6.jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "main7-jpg": {
+    "src": "/media/Pictures/main7.jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "main8-jpg": {
+    "src": "/media/Pictures/main8.jpg",
+    "width": 1280,
+    "height": 721
+  },
+  "main9-jpg": {
+    "src": "/media/Pictures/main9.jpg",
+    "width": 788,
+    "height": 1400
+  },
+  "main10-jpg": {
+    "src": "/media/Pictures/main10.jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s28-jpg": {
+    "src": "/media/Pictures/showcase1 (28).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s1-webp": {
+    "src": "/media/Pictures/showcase1 (1).webp",
+    "width": 788,
+    "height": 1400
+  },
+  "s4-webp": {
+    "src": "/media/Pictures/showcase1 (4).webp",
+    "width": 788,
+    "height": 1400
+  },
+  "s7-webp": {
+    "src": "/media/Pictures/showcase1 (7).webp",
+    "width": 788,
+    "height": 1400
+  },
+  "s7-jpg": {
+    "src": "/media/Pictures/showcase1 (7).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s19-jpg": {
+    "src": "/media/Pictures/showcase1 (19).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s23-jpg": {
+    "src": "/media/Pictures/showcase1 (23).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s32-jpg": {
+    "src": "/media/Pictures/showcase1 (32).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s36-jpg": {
+    "src": "/media/Pictures/showcase1 (36).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s40-jpg": {
+    "src": "/media/Pictures/showcase1 (40).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s45-jpg": {
+    "src": "/media/Pictures/showcase1 (45).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s50-jpg": {
+    "src": "/media/Pictures/showcase1 (50).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s53-jpg": {
+    "src": "/media/Pictures/showcase1 (53).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s56-jpg": {
+    "src": "/media/Pictures/showcase1 (56).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s59-jpg": {
+    "src": "/media/Pictures/showcase1 (59).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s63-jpg": {
+    "src": "/media/Pictures/showcase1 (63).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s67-jpg": {
+    "src": "/media/Pictures/showcase1 (67).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s12-jpg": {
+    "src": "/media/Pictures/showcase1 (12).jpg",
+    "width": 1080,
+    "height": 1350
+  },
+  "s1-png": {
+    "src": "/media/Pictures/showcase1 (1).png",
+    "width": 1051,
+    "height": 1400
+  },
+  "s30-jpg": {
+    "src": "/media/Pictures/showcase1 (30).jpg",
+    "width": 1280,
+    "height": 960
+  },
+  "s48-jpg": {
+    "src": "/media/Pictures/showcase1 (48).jpg",
+    "width": 1280,
+    "height": 960
+  },
+  "s2-webp": {
+    "src": "/media/Pictures/showcase1 (2).webp",
+    "width": 788,
+    "height": 1400
+  },
+  "s5-webp": {
+    "src": "/media/Pictures/showcase1 (5).webp",
+    "width": 788,
+    "height": 1400
+  },
+  "s3-webp": {
+    "src": "/media/Pictures/showcase1 (3).webp",
+    "width": 788,
+    "height": 1400
+  },
+  "s5-jpg": {
+    "src": "/media/Pictures/showcase1 (5).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s14-jpg": {
+    "src": "/media/Pictures/showcase1 (14).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s22-jpg": {
+    "src": "/media/Pictures/showcase1 (22).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s35-jpg": {
+    "src": "/media/Pictures/showcase1 (35).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s38-jpg": {
+    "src": "/media/Pictures/showcase1 (38).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s44-jpg": {
+    "src": "/media/Pictures/showcase1 (44).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s49-jpg": {
+    "src": "/media/Pictures/showcase1 (49).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s52-jpg": {
+    "src": "/media/Pictures/showcase1 (52).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s55-jpg": {
+    "src": "/media/Pictures/showcase1 (55).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s58-jpg": {
+    "src": "/media/Pictures/showcase1 (58).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s62-jpg": {
+    "src": "/media/Pictures/showcase1 (62).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s66-jpg": {
+    "src": "/media/Pictures/showcase1 (66).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s17-jpg": {
+    "src": "/media/Pictures/showcase1 (17).jpg",
+    "width": 1280,
+    "height": 1280
+  },
+  "s2-jpg": {
+    "src": "/media/Pictures/showcase1 (2).jpg",
+    "width": 1280,
+    "height": 960
+  },
+  "s18-jpg": {
+    "src": "/media/Pictures/showcase1 (18).jpg",
+    "width": 1280,
+    "height": 960
+  },
+  "s42-jpg": {
+    "src": "/media/Pictures/showcase1 (42).jpg",
+    "width": 1280,
+    "height": 960
+  },
+  "s64-jpg": {
+    "src": "/media/Pictures/showcase1 (64).jpg",
+    "width": 1280,
+    "height": 960
+  },
+  "s21-jpg": {
+    "src": "/media/Pictures/showcase1 (21).jpg",
+    "width": 788,
+    "height": 1400
+  },
+  "s6-webp": {
+    "src": "/media/Pictures/showcase1 (6).webp",
+    "width": 788,
+    "height": 1400
+  },
+  "s3-jpg": {
+    "src": "/media/Pictures/showcase1 (3).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s4-jpg": {
+    "src": "/media/Pictures/showcase1 (4).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s8-jpg": {
+    "src": "/media/Pictures/showcase1 (8).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s20-jpg": {
+    "src": "/media/Pictures/showcase1 (20).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s26-jpg": {
+    "src": "/media/Pictures/showcase1 (26).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s34-jpg": {
+    "src": "/media/Pictures/showcase1 (34).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s37-jpg": {
+    "src": "/media/Pictures/showcase1 (37).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s43-jpg": {
+    "src": "/media/Pictures/showcase1 (43).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s47-jpg": {
+    "src": "/media/Pictures/showcase1 (47).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s51-jpg": {
+    "src": "/media/Pictures/showcase1 (51).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s54-jpg": {
+    "src": "/media/Pictures/showcase1 (54).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s57-jpg": {
+    "src": "/media/Pictures/showcase1 (57).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s61-jpg": {
+    "src": "/media/Pictures/showcase1 (61).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s65-jpg": {
+    "src": "/media/Pictures/showcase1 (65).jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "nice-jpg": {
+    "src": "/media/Pictures/nice.jpg",
+    "width": 1050,
+    "height": 1400
+  },
+  "s13-jpg": {
+    "src": "/media/Pictures/showcase1 (13).jpg",
+    "width": 1080,
+    "height": 1350
+  },
+  "s24-jpg": {
+    "src": "/media/Pictures/showcase1 (24).jpg",
+    "width": 1280,
+    "height": 960
+  },
+  "s46-jpg": {
+    "src": "/media/Pictures/showcase1 (46).jpg",
+    "width": 1280,
+    "height": 960
+  },
+  "s15-jpg": {
+    "src": "/media/Pictures/showcase1 (15).jpg",
+    "width": 1280,
+    "height": 721
+  }
+}

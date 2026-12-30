@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="description" content="Play Slipvault, a zero-gravity platformer by Rajvardhan Jagtap. Dash through 24 rooms, collect memories and uncover two endings." />
+    <title>SLIPVAULT — The Vessel of Still Hours</title>
+    <link rel="icon" type="image/svg+xml" href="/rj.svg" />
+  </head>
+  <body>
+    <dialog id="restart-dialog" class="sv-dialog">
+      <span class="sheet-eyebrow">Saved run</span>
+      <h2>Start over?</h2>
+      <p>Starting a new run erases this checkpoint, your coins, cores and shards. Your best times stay on the board.</p>
+      <form method="dialog">
+        <button class="sv-btn" value="cancel">Keep my run</button>
+        <button class="sv-btn primary" value="restart">Start over</button>
+      </form>
+    </dialog>
+
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Slipvault game world"></canvas>
+
+      <!-- Whisper-quiet top bar -->
+      <nav id="vault-nav" class="hidden" aria-label="Game controls">
+        <button id="return-site" class="nav-link" title="Back to portfolio" aria-label="Back to portfolio"><span aria-hidden="true">←</span> Portfolio</button>
+        <div class="hud-top-left">
+          <div class="hud-readout" title="Celestial Coins">
+            <span class="glyph-coin" aria-hidden="true"></span>
+            <span id="hud-coins" class="tabular">0</span>
+          </div>
+          <span class="hud-sep" aria-hidden="true">·</span>
+          <div class="hud-readout cores-readout" title="Memory Cores (Tide · Lunar · Zenith)">
+            <div id="hud-core-triad" class="core-triad" aria-label="Memory Cores">
+              <span class="core-pearl" data-core="tide" title="Tide Core"></span>
+              <span class="core-pearl" data-core="lunar" title="Lunar Core"></span>
+              <span class="core-pearl" data-core="zenith" title="Zenith Core"></span>
+            </div>
+            <span id="hud-cores" class="sr-only">0/3</span>
+          </div>
+          <span class="hud-sep" aria-hidden="true">·</span>
+          <div class="hud-readout" title="Memory Shards">
+            <span class="glyph-shard" aria-hidden="true"></span>
+            <span id="hud-relics" class="tabular">0/6</span>
+          </div>
+          <div id="hud-timer" class="hud-readout timer-readout tabular hidden">00:00.000</div>
+          <div id="hud-deaths" class="hud-readout deaths-readout tabular hidden">× 0</div>
+        </div>
+
+        <div class="nav-spacer"></div>
+        <button id="btn-map" class="nav-icon-btn" title="Vault Atlas (Tab / M)" aria-label="Open Vault Atlas">
+          <svg  width="22" height="22" viewBox="0 0 24 24" stroke="#201824" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M2 6 8 3l8 3 6-3v15l-6 3-8-3-6 3z" fill="#baf4e7"/><path d="M8 3v15m8-12v15"/><path d="m12 7 3 5-3 4-3-4z" fill="#e65b37"/></svg>
+          <span class="nav-label">Atlas</span>
+          <kbd>TAB</kbd>
+        </button>
+        <button id="sound-toggle" class="nav-icon-btn" aria-pressed="true" title="Toggle sound" aria-label="Toggle sound">
+          <svg class="icon-sound-on" width="22" height="22" viewBox="0 0 24 24" stroke="#201824" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M2 9h4l6-5v16l-6-5H2z" fill="#ffd681"/><path stroke="#ffe8bd" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg>
+          <svg class="icon-sound-off" viewBox="0 0 18 18" width="14" height="14" aria-hidden="true"><path d="M3 6.8h3.1L10 3.5v11l-3.9-3.3H3z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="m12.8 6.8 3.2 4.4m0-4.4-3.2 4.4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+          <span class="nav-label">Sound</span>
+        </button>
+        <button id="vault-full" class="nav-icon-btn" title="Fullscreen" aria-label="Toggle fullscreen">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffe9b2" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/><path d="m12 8 4 4-4 4-4-4z" fill="#ffe9b2"/></svg>
+        </button>
+        <button id="vault-pause" class="nav-icon-btn" title="Pause (Esc / P)" aria-label="Pause">
+          <svg  width="22" height="22" viewBox="0 0 24 24" stroke="#201824" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffe9b2"/><path d="M9 8v8m6-8v8" stroke-width="3"/></svg>
+          <kbd>ESC</kbd>
+        </button>
+      </nav>
+
+      <!-- Full-bleed Living Editorial Title Screen -->
+      <div id="title-screen" class="title-screen">
+        <canvas id="title-backdrop" aria-hidden="true"></canvas>
+        <div class="title-grain" aria-hidden="true"></div>
+        <div class="title-vignette" aria-hidden="true"></div>
+
+        <div class="title-shell">
+          <header class="title-bar">
+            <button id="dismiss" class="title-back" aria-label="Back to portfolio">
+              <svg class="return-bloom" viewBox="0 0 40 40" aria-hidden="true">
+                <g><circle cx="20" cy="20" r="14"/><ellipse cx="20" cy="20" rx="20" ry="6" transform="rotate(0 20 20)"/><ellipse cx="20" cy="20" rx="20" ry="6" transform="rotate(30 20 20)"/><ellipse cx="20" cy="20" rx="20" ry="6" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="20" ry="6" transform="rotate(90 20 20)"/><ellipse cx="20" cy="20" rx="20" ry="6" transform="rotate(120 20 20)"/><ellipse cx="20" cy="20" rx="20" ry="6" transform="rotate(150 20 20)"/></g>
+                <path d="M29 20H11m7-7-7 7 7 7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
+              <span>Portfolio</span>
+            </button>
+            <div class="title-tools">
+              <button id="btn-controls" class="title-tool-link">Field guide</button>
+              <button id="btn-leaderboard" class="title-tool-link">Records</button>
+              <button id="preview-sound" class="title-tool-link" aria-pressed="true">Sound on</button>
+            </div>
+          </header>
+
+          <main class="title-main">
+            <section class="title-hero">
+              <div class="title-eyebrow"><img src="/rj.svg" width="28" height="28" alt="">Zero-gravity precision platformer</div>
+              <h1 class="title-wordmark">SLIPVAULT</h1>
+              <p class="title-subtitle">The Vessel of Still Hours</p>
+
+              <p id="speech" class="title-lead">
+                A chime wakes the last thread inside a sleeping ark. The Architects broke the pendulum to keep this final hour forever.
+              </p>
+
+              <div id="mission-items" class="mission-items"></div>
+              <div id="checkpoint" hidden></div><div class="title-actions">
+                <button id="btn-play" class="sv-cta primary">
+                  <span>Begin run</span>
+                  <i class="cta-arrow" aria-hidden="true">→</i>
+                </button>
+                <button id="btn-continue" class="sv-cta hidden">
+                  <span>Continue</span>
+                  <i class="cta-arrow" aria-hidden="true">→</i>
+                </button>
+              </div>
+              <p id="guide" class="title-guide">
+                Coins are optional. Collect them all with the six shards for a different ending.
+              </p>
+            </section>
+
+            <section class="practice-vignette" aria-label="Interactive tendril physics chamber">
+              <div class="practice-frame">
+                <span class="corner tl" aria-hidden="true"></span>
+                <span class="corner tr" aria-hidden="true"></span>
+                <span class="corner bl" aria-hidden="true"></span>
+                <span class="corner br" aria-hidden="true"></span>
+                <canvas id="training"></canvas>
+                <div class="practice-grain" aria-hidden="true"></div>
+              </div>
+              <div class="practice-meta">
+                <div id="demo" class="practice-keys" aria-label="Practice directional keys"></div>
+                <span id="hint" class="practice-hint">Warm up here. Dash for all 10 coins, then enter SLIPVAULT.</span>
+              </div>
+            </section>
+          </main>
+        </div>
+      </div>
+
+      <!-- Ultra-Minimal Diegetic In-Game HUD -->
+      <div id="hud" class="hidden">
+        <div class="hud-top-right">
+          <div id="location" class="hud-location">The Quiet Threshold</div>
+          <div id="objective-banner" class="hud-objective hidden"></div>
+          <div id="achievement-toast" class="ach-toast hidden" role="status">
+            <span class="ach-diamond" aria-hidden="true"></span>
+            <div>
+              <div id="ach-title" class="ach-title"></div>
+              <div id="ach-desc" class="ach-desc"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Poetic Editorial Region Plaque -->
+        <div id="region-plaque" class="region-plaque hidden" aria-live="polite">
+          <div class="plaque-rule top" aria-hidden="true"></div>
+          <div id="region-plaque-name" class="plaque-name"></div>
+          <div id="region-plaque-sub" class="plaque-sub"></div>
+          <div class="plaque-rule bottom" aria-hidden="true"></div>
+        </div>
+
+        <!-- Bottom-Center Whisper Toast -->
+        <div id="bottom-toast" class="bottom-toast hidden" role="status">
+          <span class="toast-diamond" aria-hidden="true"></span>
+          <span id="bottom-toast-text"></span>
+          <span class="toast-diamond" aria-hidden="true"></span>
+        </div>
+
+        <!-- Diegetic Bottom-Right Turn-Charge Echo & Key -->
+        <div class="hud-bottom-right">
+
+          <div id="slot-turn" class="turn-echo locked" title="Mid-Air Turn">
+            <span class="echo-ring" aria-hidden="true"></span>
+            <span class="echo-pearl" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Literary Bottom Ink-Wash Dialogue Overlay -->
+      <div id="dialogue-overlay" class="dialogue-overlay hidden" role="dialog" aria-label="Dialogue">
+        <div class="dialogue-wash" aria-hidden="true"></div>
+        <div class="dialogue-stage">
+          <figure class="dialogue-portrait-wrap">
+            <canvas id="portrait-canvas" width="220" height="220"></canvas>
+          </figure>
+          <div class="dialogue-copy">
+            <div class="dialogue-head">
+              <span class="dialogue-speaker" id="dialogue-speaker"></span>
+              <span class="dialogue-role" id="dialogue-role"></span>
+            </div>
+            <div class="dialogue-rule" aria-hidden="true"></div>
+            <p class="dialogue-text" id="dialogue-text"></p>
+            <div class="dialogue-foot">
+              <span>Click · E · Space to continue</span>
+              <span class="foot-sep">·</span>
+              <span>↓ skip</span>
+              <span class="dialogue-next" aria-hidden="true">◆</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ability Unlock Sheet -->
+      <div id="unlock-modal" class="overlay modal-dim hidden" role="dialog" aria-modal="true">
+        <div class="sv-sheet unlock-sheet">
+          <span class="corner tl" aria-hidden="true"></span>
+          <span class="corner tr" aria-hidden="true"></span>
+          <span class="corner bl" aria-hidden="true"></span>
+          <span class="corner br" aria-hidden="true"></span>
+          <div class="unlock-emblem" aria-hidden="true"></div>
+          <span class="sheet-eyebrow">Thread Awakened</span>
+          <h2 id="unlock-title">Mid-Air Turn</h2>
+          <div class="sheet-rule" aria-hidden="true"></div>
+          <p id="unlock-desc">
+            Bend your flight once per jump into a new cardinal direction. Touch any stone surface to draw a fresh pearl along your tendrils.
+          </p>
+          <button id="btn-unlock-ok" class="sv-btn primary">Continue <i aria-hidden="true">→</i></button>
+        </div>
+      </div>
+
+      <!-- Cartographic Vault Atlas + Integrated Memory Fragments Drawer -->
+      <div id="map-overlay" class="overlay modal-dim hidden" role="dialog" aria-modal="true" aria-label="Vault Atlas">
+        <div class="sv-sheet map-sheet">
+          <span class="corner tl" aria-hidden="true"></span>
+          <span class="corner tr" aria-hidden="true"></span>
+          <span class="corner bl" aria-hidden="true"></span>
+          <span class="corner br" aria-hidden="true"></span>
+
+          <div class="sheet-head">
+            <div>
+              <span class="sheet-eyebrow">Cartography &amp; Inscriptions</span>
+              <h2>VAULT ATLAS</h2>
+            </div>
+            <div class="sheet-head-actions">
+              <button id="btn-memories-toggle" class="sv-btn subtle" aria-expanded="false">
+                Memories <span id="memories-count" class="tabular">0/6</span>
+              </button>
+              <button id="btn-map-close" class="icon-close" aria-label="Close Atlas">✕</button>
+            </div>
+          </div>
+
+          <div class="atlas-layout">
+            <div class="atlas-chart-col">
+              <div class="map-canvas-wrap">
+                <canvas id="map-canvas" width="900" height="520"></canvas>
+              </div>
+              <div class="map-legend">
+                <span><i class="mark cur"></i> You</span>
+                <span><i class="mark waystone"></i> Waystone (click)</span>
+                <span><i class="mark core"></i> Core</span>
+                <span><i class="mark shard"></i> Memory Shard</span>
+                <span><i class="mark dais"></i> Turn Dais</span>
+                <span id="map-stats" class="map-stats tabular"></span>
+              </div>
+            </div>
+
+            <aside id="memories-drawer" class="memories-drawer" aria-label="Memory Fragments">
+              <div class="drawer-head">
+                <span class="drawer-title">Memory Fragments</span>
+                <span class="drawer-sub">Six inscriptions left inside the Vessel</span>
+              </div>
+              <div id="memories-list" class="memories-list"></div>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause & Settings Sheet -->
+      <div id="pause-overlay" class="overlay modal-dim hidden" role="dialog" aria-modal="true" aria-label="Paused">
+        <div class="sv-sheet pause-sheet">
+          <span class="corner tl" aria-hidden="true"></span>
+          <span class="corner tr" aria-hidden="true"></span>
+          <span class="corner bl" aria-hidden="true"></span>
+          <span class="corner br" aria-hidden="true"></span>
+
+          <div class="sheet-head">
+            <div>
+              <span class="sheet-eyebrow" id="pause-room-label">The Quiet Threshold</span>
+              <h2>Paused</h2>
+            </div>
+            <button id="btn-pause-close" class="icon-close" aria-label="Resume">✕</button>
+          </div>
+
+          <div class="pause-grid">
+          <div class="settings-list"><h3>Settings</h3>
+            <label class="setting-row">
+              <span>Music</span>
+              <input id="opt-music" type="range" min="0" max="100" value="48" />
+            </label>
+            <label class="setting-row">
+              <span>Effects</span>
+              <input id="opt-sfx" type="range" min="0" max="100" value="72" />
+            </label>
+            <label class="setting-row toggle">
+              <span>Show timer</span>
+              <input id="opt-timer" type="checkbox" checked />
+            </label>
+            <label class="setting-row toggle">
+              <span>Reduce motion</span>
+              <input id="opt-reduced" type="checkbox" />
+            </label>
+            <label class="setting-row toggle">
+              <span>Simpler scenery</span>
+              <input id="opt-lowpower" type="checkbox" />
+            </label>
+            <label class="setting-row toggle">
+              <span>Slower play (70%)</span>
+              <input id="opt-slowmo" type="checkbox" />
+            </label>
+            <label class="setting-row toggle">
+              <span>Ignore hazards</span>
+              <input id="opt-invincible" type="checkbox" />
+            </label>
+          </div>
+
+          <div class="sheet-actions">
+            <button id="btn-resume" class="sv-btn primary">Resume</button>
+            <button id="pause-guide" class="sv-btn">Field guide</button>
+            <button id="btn-respawn" class="sv-btn">Retry room</button>
+            <button id="btn-restart" class="sv-btn danger">New run</button>
+            <button id="btn-title" class="sv-btn">Main menu</button>
+          </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls Reference Sheet -->
+      <div id="controls-overlay" class="overlay modal-dim hidden" role="dialog" aria-modal="true" aria-label="Controls">
+        <div class="sv-sheet">
+          <span class="corner tl" aria-hidden="true"></span>
+          <span class="corner tr" aria-hidden="true"></span>
+          <span class="corner bl" aria-hidden="true"></span>
+          <span class="corner br" aria-hidden="true"></span>
+
+          <div class="sheet-head">
+            <div>
+              <span class="sheet-eyebrow">Slipvault</span>
+              <h2>Field guide</h2>
+            </div>
+            <button id="btn-controls-close" class="icon-close" aria-label="Close">✕</button>
+          </div>
+          <p class="mission">Bring Tide, Lunar and Zenith to the three stands in the Apex Heart. You can always go back for anything you miss.</p>
+          <div id="item-guide"></div>
+          <h3>Controls</h3><div class="controls-grid">
+            <div>W A S D / arrows</div><div>Tap a direction or swipe. You move until you hit a wall.</div>
+            <div>Mid-air turn</div><div>After room four, change direction once per dash. Walls, pads, wedges and portals recharge it.</div>
+            <div>E / Space</div><div>Talk, rest at a lit waystone or place a core. On touch, tap E.</div>
+            <div>Tab / M</div><div>Open the map. Select a room for directions or a lit stone to travel.</div>
+            <div>R</div><div>Retry from this room’s checkpoint.</div>
+            <div>Esc / P</div><div>Pause, adjust speed or reopen this guide.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Records Sheet -->
+      <div id="leaderboard-overlay" class="overlay modal-dim hidden" role="dialog" aria-modal="true" aria-label="Speedrun records">
+        <div class="sv-sheet">
+          <span class="corner tl" aria-hidden="true"></span>
+          <span class="corner tr" aria-hidden="true"></span>
+          <span class="corner bl" aria-hidden="true"></span>
+          <span class="corner br" aria-hidden="true"></span>
+
+          <div class="sheet-head">
+            <div>
+              <span class="sheet-eyebrow">On this device</span>
+              <h2>Best times</h2>
+            </div>
+            <button id="btn-lb-close" class="icon-close" aria-label="Close">✕</button>
+          </div>
+          <div id="leaderboard-body" class="lb-body"></div>
+        </div>
+      </div>
+
+      <!-- Ending Sheet -->
+      <div id="victory-overlay" class="overlay modal-dim hidden" role="dialog" aria-modal="true" aria-label="Victory">
+        <div class="sv-sheet unlock-sheet victory-sheet">
+          <span class="corner tl" aria-hidden="true"></span>
+          <span class="corner tr" aria-hidden="true"></span>
+          <span class="corner bl" aria-hidden="true"></span>
+          <span class="corner br" aria-hidden="true"></span>
+
+          <div class="victory-orb" aria-hidden="true"></div>
+          <span class="sheet-eyebrow">The Vessel of Still Hours</span>
+          <h2>DUST BEGINS TO FALL</h2>
+          <div class="sheet-rule" aria-hidden="true"></div>
+          <p id="victory-copy" class="victory-copy">
+            All three Memory Cores hum inside the Apex Heart. Far below the arches, a single mote of dust begins to fall — not because the Vessel was broken, because it is finally ready to move again.
+          </p>
+          <div id="victory-stats" class="victory-stats tabular"></div>
+          <div class="sheet-actions">
+            <button id="btn-victory-continue" class="sv-btn">Continue Exploring</button>
+            <button id="btn-victory-restart" class="sv-btn primary">Play Again</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Touch Controls -->
+      <button id="touch-action" class="hidden" aria-label="Interact">E</button>
+      <div id="touch-controls" class="touch-controls hidden" aria-label="Directional controls">
+        <button data-dir="up" class="t-btn t-up" aria-label="Dash up">▲</button>
+        <button data-dir="left" class="t-btn t-left" aria-label="Dash left">◀</button>
+        <button data-dir="right" class="t-btn t-right" aria-label="Dash right">▶</button>
+        <button data-dir="down" class="t-btn t-down" aria-label="Dash down">▼</button>
+      </div>
+
+      <!-- Dev-only QA debug overlay (strictly gated by import.meta.env.DEV) -->
+      <aside id="debug-panel" class="debug-panel hidden" aria-hidden="true"></aside>
+    </div>
+
+    <script type="module" src="/tower/main.ts"></script>
+  </body>
+</html>

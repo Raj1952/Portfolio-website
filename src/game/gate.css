@@ -1,0 +1,19 @@
+.flower-pair .dash-gate{
+  --size:44px;position:relative;display:grid;place-items:center;isolation:isolate;
+  flex:none;width:var(--size);height:var(--size);margin:0 0 0 -15px;padding:0;
+  background:none;border:0;border-radius:50%;cursor:pointer;color:#19171b;
+}
+.dash-gate>*{grid-area:1/1;pointer-events:none}
+.gate-petals{width:100%;height:100%;background:#ffda25;mask:url(/rj.svg) center/contain no-repeat;position:relative}
+.gate-petals:after{content:"";position:absolute;inset:39%;border-radius:50%;background:#19171b}
+.gate-track{position:absolute;width:166%;height:166%;mask:radial-gradient(circle at calc(50% - 31px) 50%,transparent 23px,black 24px)}
+.gate-orbit{display:block;width:100%;height:100%;overflow:visible}
+.gate-orbit text{font:900 12.5px "DM Sans Variable",Arial,sans-serif;fill:currentColor;}
+.gate-runner,.gate-pixel{position:absolute;opacity:0}
+.gate-runner{width:23px;height:25px}
+.gate-pixel{width:5px;height:5px;background:#fc4123}
+.gate-pixel:nth-child(even){background:#ffce00}
+.dash-gate:focus-visible{outline:2px solid;outline-offset:15px}
+.dash-gate:is(:hover,:focus-visible) .gate-petals:after{inset:34%}
+@media(max-width:700px){.flower-pair .dash-gate{--size:36px;margin-left:-11px}.gate-track{mask:radial-gradient(circle at calc(50% - 26px) 50%,transparent 18px,black 19px)}}
+@media(max-width:365px){.gate-runner,.gate-pixel{translate:-18px 0}}

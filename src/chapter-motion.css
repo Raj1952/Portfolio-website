@@ -1,0 +1,125 @@
+/* The insets keep long chapters independent of their content height.
+   Only the native path replaces the IntersectionObserver fallback. */
+@supports (animation-timeline: view()) {
+  .content .fade-in-section:not(.is-visible) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* The cover print recedes while its caption scrolls at reading speed. */
+    .poster {
+      view-timeline: --cover block;
+    }
+    .poster .print {
+      animation: print-away linear both;
+      animation-timeline: --cover;
+      animation-range: exit 0% exit 90%;
+    }
+
+    /* Each subject gets its own lower portion of the viewport. */
+    .content :is(.portrait, .bio-copy, .game-toggle-row, .chronology summary,
+      .study-stage, .directory, .film, .bw-portal-preview) {
+      animation: var(--arrival) cubic-bezier(.3,.42,.34,1) both;
+      animation-timeline: view(block 55% 0%);
+      animation-range: entry 0% cover 42svh;
+    }
+    /* Keep a short, consistent handoff at the edge between color fields. */
+    .content :is(#experience, #projects, #photography, #beyond-work) .section-title {
+      animation: var(--heading) cubic-bezier(.22,.55,.32,1) both;
+      animation-timeline: view(block 68% 0%);
+      animation-range: entry 0% cover 29svh;
+    }
+    #experience { --heading: register-date }
+    #projects { --heading: slide-index }
+    #photography { --heading: expose-title }
+    #beyond-work { --heading: rise-title }
+
+    @keyframes register-date {
+      from { translate: 0 44%; clip-path: inset(0 0 44%) }
+      to { translate: 0 0; clip-path: inset(-10%) }
+    }
+    @keyframes slide-index {
+      from { translate: -7% 0; opacity: .36 }
+    }
+    @keyframes expose-title {
+      from { scale: .96; opacity: .1 }
+      to { opacity: 1 }
+    }
+    @keyframes rise-title {
+      from { translate: 0 38%; scale: .86 }
+    }
+
+    .portrait { --arrival: set-print }
+    .bio-copy { --arrival: set-copy }
+    .game-toggle-row { --arrival: hop-in }
+
+    /* The date and its rule arrive together, including after a role expands. */
+    .chronology .role { border-top-color: transparent }
+    .chronology summary {
+      --arrival: date-in;
+      position: relative;
+      view-timeline: --date block;
+    }
+    .chronology summary::before {
+      content: "";
+      position: absolute;
+      inset: -1px 0 auto;
+      height: 1px;
+      background: currentColor;
+      transform-origin: left;
+      animation: draw-rule ease-out both;
+      animation-timeline: --date;
+      animation-range: entry 0% cover 34svh;
+    }
+
+    /* Open the project viewport independently of the interactive canvas. */
+    .study-stage { --arrival: open-study }
+    .directory { --arrival: align-index }
+    .study-stage:focus-within { clip-path: none !important }
+
+    /* Transport the reel as one unit. The individual slides retain their
+       own carousel transforms, drag positions and keyboard controls. */
+    .film { --arrival: feed-film }
+    .bw-portal-card--orbit .bw-portal-preview { --arrival: deal-covers }
+    .bw-portal-card--music .bw-portal-preview { --arrival: cue-record }
+
+    @keyframes print-away {
+      to { translate: 0 12%; scale: .93; opacity: .56 }
+    }
+    @keyframes set-print {
+      from { translate: -6% 8%; rotate: -9deg; scale: .91 }
+    }
+    @keyframes set-copy {
+      from { translate: 0 42px; opacity: .42 }
+    }
+    @keyframes hop-in {
+      from { translate: 0 12px }
+      68% { translate: 0 -3px }
+    }
+    @keyframes date-in {
+      from { translate: 0 16px; opacity: .48 }
+    }
+    @keyframes draw-rule {
+      from { scale: 0 1 }
+    }
+    @keyframes open-study {
+      from { clip-path: inset(16% 42%); scale: .95 }
+      to { clip-path: inset(0); scale: 1 }
+    }
+    @keyframes align-index {
+      from { translate: 6% 0; opacity: .52 }
+    }
+    @keyframes feed-film {
+      from { translate: min(19vw, 280px) 0; clip-path: inset(12% 0) }
+      to { translate: 0 0; clip-path: inset(0) }
+    }
+    @keyframes deal-covers {
+      from { translate: -9% 16%; rotate: -12deg; scale: .86 }
+    }
+    @keyframes cue-record {
+      from { translate: 10% 8%; rotate: -64deg; scale: .86 }
+    }
+  }
+}

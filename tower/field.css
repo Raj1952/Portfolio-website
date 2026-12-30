@@ -1,0 +1,93 @@
+/* Portfolio paper, game ink. The playable room stays dark for contrast. */
+.title-screen{background:#f5f3eb;color:#19171b;--ivory:#19171b;--ivory-dim:#383437;--gold:#b13a19;--gold-bright:#19171b;--gold-hair:#19171b55}
+#title-backdrop,.title-vignette,.title-grain,.practice-frame .corner{display:none}
+.title-bar{border-color:#19171b55}
+.title-tools{gap:clamp(12px,2.2vw,36px)}
+.title-back,.title-tool-link,.practice-hint,.title-guide,.title-lead,.title-subtitle,.title-eyebrow,.title-actions .sv-cta{
+  color:#19171b;text-transform:none;letter-spacing:normal;font-family:'DM Sans Variable',sans-serif;text-shadow:none
+}
+.title-back,.title-tool-link{font-size:16px;font-weight:570}
+.title-eyebrow{font-size:15px;gap:10px;margin-bottom:clamp(14px,3vh,32px)}
+.title-eyebrow img{background:#ffda25;border-radius:50%}
+.title-wordmark{color:#19171b;font:400 clamp(70px,9.7vw,142px)/1 'Anton',sans-serif;letter-spacing:-.036em;text-shadow:none}
+.title-subtitle{font-size:clamp(20px,2.05vw,32px);letter-spacing:-.03em;font-weight:550;margin-top:10px}
+.title-lead{max-width:39ch;margin-top:18px;font-size:clamp(17px,1.42vw,21px);line-height:1.4}
+.title-guide,.practice-hint{font-size:15px;line-height:1.4;color:#49444a;max-width:42ch}
+.title-actions{margin-top:24px}
+.title-actions .sv-cta{padding:13px 22px;font-size:17px;border:1px solid #19171b;background:transparent;box-shadow:none;border-radius:30px;font-weight:650}
+.title-actions .sv-cta.primary{background:#ffdb28;border-color:transparent}
+.title-actions .sv-cta:hover,.title-actions .sv-cta:focus-visible{color:white;background:#19171b}
+.practice-vignette{background:#e3dff7;padding:clamp(16px,2.5vw,38px);max-width:570px;gap:20px}
+.practice-frame{box-shadow:none;padding:0;border:0;height:clamp(175px,32vh,332px)}
+.practice-meta{gap:15px;justify-content:space-between;flex-direction:row}
+.practice-hint{max-width:20ch;text-align:right}
+#demo{display:grid;grid-template-areas:". up ." "left down right";gap:8px 6px}
+#demo [data-key=up]{grid-area:up}#demo [data-key=left]{grid-area:left}#demo [data-key=down]{grid-area:down}#demo [data-key=right]{grid-area:right}
+#demo button{background:#fffdf4;color:#19171b;border:1.5px solid;border-radius:7px;box-shadow:0 4px #19171b;min-width:38px;min-height:36px;font:700 17px monospace;transition:transform .1s,box-shadow .1s,background .1s}
+#demo button:is(.down,:active){background:#ffdb28;box-shadow:0 1px #19171b;transform:translateY(3px)}
+.mission-items,.mission-items>div,#item-guide>div{display:flex;align-items:center;gap:8px}
+.mission-items{gap:18px;margin-top:20px;flex-wrap:wrap;font-size:14px}
+.mission-items canvas,#item-guide canvas{width:36px;height:36px;background:#211e2b;border-radius:50%}
+.mission-items strong{font-weight:550}
+#controls-overlay{z-index:105;background:#130f1edb;padding:14px}
+#controls-overlay .sv-sheet{width:min(880px,100%);max-height:90dvh;overflow-y:auto;padding:clamp(18px,3vw,36px);overscroll-behavior:contain}
+.mission{font-size:18px;line-height:1.4;color:#fff7e2;margin:14px 0}
+#item-guide{display:grid;grid-template-columns:1fr 1fr;gap:16px 22px;margin:24px 0}
+#item-guide>div,.controls-grid{font:400 16px/1.4 'DM Sans Variable',sans-serif;color:#efe9de;letter-spacing:0}
+#item-guide strong{display:block;color:#ffdb88;font-weight:650}
+#item-guide canvas{flex:none;width:58px;height:58px}
+#controls-overlay .controls-grid{padding-top:16px;border-top:1px solid #fff3;gap:10px 20px}
+#controls-overlay .controls-grid>div{font:inherit;letter-spacing:0;text-transform:none}
+#controls-overlay .controls-grid>div:nth-child(odd){color:#ffdb88;font-weight:650}
+.hud-objective,.hud-location,.hud-readout,#hud-timer,.nav-icon-btn,.dialogue-foot,.dialogue-role,.sheet-eyebrow,#bottom-toast,.map-legend,#map-stats{font-size:14px;letter-spacing:.025em}
+.hud-objective{font-size:16px;line-height:1.32;color:#ffe7ad;font-style:normal}
+.hud-top-right,.hud-top-left{text-shadow:0 1px 4px #070712,0 0 8px #0a0814}
+.dialogue-text{font-size:clamp(18px,1.55vw,24px);line-height:1.45}
+@media(max-width:850px) and (orientation:portrait){
+ .title-main{grid-template-columns:1fr;gap:18px}
+ .title-shell{padding:16px;gap:10px}
+ .title-wordmark{font-size:clamp(64px,18vw,98px)}
+ .title-eyebrow{margin-bottom:8px;font-size:14px}
+ .title-subtitle{margin-top:5px}.title-lead,.title-guide,.title-actions,.mission-items{margin-top:12px}
+ .title-guide{font-size:14px}
+ .mission-items{gap:10px;font-size:13px}.mission-items>div{gap:4px}
+ .mission-items canvas{width:28px;height:28px}
+ .practice-vignette{justify-self:center;gap:10px;padding:12px}
+ .practice-frame{height:clamp(136px,21dvh,240px)}
+}
+@media(max-width:700px){
+ .title-bar,.title-tools{gap:10px}
+ .title-back,.title-tool-link{font-size:clamp(12px,3.4vw,15px);padding:5px 0;white-space:nowrap}
+ #item-guide{grid-template-columns:1fr}
+ #controls-overlay .controls-grid{grid-template-columns:1fr;gap:5px}
+ .hud-objective,.hud-readout,.hud-location,#hud-timer,.dialogue-foot{font-size:13px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .title-wordmark{font-size:min(8vw,14vh)}
+ .title-shell{gap:4px;padding-block:6px}
+ .title-eyebrow,.title-guide{display:none}
+ .title-subtitle,.title-lead,.title-actions,.mission-items{margin-top:8px}
+ .title-lead,.title-subtitle,.practice-hint{font-size:14px}
+ .mission-items{gap:8px;font-size:12px}.mission-items canvas{width:24px;height:24px}
+ .practice-vignette{padding:10px;gap:8px}.practice-frame{height:40dvh}
+ .title-actions .sv-cta{padding:7px 16px;min-height:36px;font-size:15px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .title-main .title-hero>*{animation:folio-arrive .6s cubic-bezier(.2,.75,.2,1) backwards}
+ .title-hero .title-wordmark{animation-delay:.08s}.title-hero .title-subtitle{animation-delay:.14s}
+ .title-hero :is(.title-lead,.title-actions,.mission-items,.title-guide){animation-delay:.19s}
+ .title-main .practice-vignette{animation:folio-unfold .84s .1s cubic-bezier(.22,.77,.15,1) backwards}
+ @keyframes folio-arrive{from{opacity:0;transform:translateY(18px)}}
+ @keyframes folio-unfold{from{clip-path:inset(0 0 100%);transform:translateY(22px)}to{clip-path:inset(0)}}
+}
+
+@media(min-width:950px){
+ .hud-readout::before{font:500 14px 'DM Sans Variable',sans-serif;color:#fff8e8}
+ .hud-readout[title="Celestial Coins"]::before{content:"Coins"}
+ .hud-readout.cores-readout::before{content:"Cores"}
+ .hud-readout[title="Memory Shards"]::before{content:"Shards"}
+}
+@media(max-height:460px) and (orientation:landscape){
+ .hud-top-right{max-width:47vw}
+ .hud-location,.hud-objective,.nav-icon-btn,.hud-readout{font-size:12px}
+}
