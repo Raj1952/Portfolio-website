@@ -11,7 +11,7 @@ import Projects from "./components/Projects.jsx";
 import Photography from "./components/Photography.jsx";
 const MusicShowcase = lazy(() => import("./components/MusicShowcase.jsx"));
 import Interests from "./components/Interests.jsx";
-const OrbitalArchive = lazy(() => import("./components/OrbitalArchive.jsx"));
+import OrbitalArchive from "./components/OrbitalArchive.jsx";
 const MediaDetail = lazy(() => import("./components/MediaDetail.jsx"));
 import PhotographyCollection from "./components/PhotographyCollection.jsx";
 import GameOverlay from "./game/GameOverlay.jsx";

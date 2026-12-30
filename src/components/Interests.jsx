@@ -1,3 +1,4 @@
+import {warmPosters} from "./ArchivePoster";
 import {useEffect} from "react";
 import posters from "../data/posters.json";
 import FadeInSection from "./FadeInSection.jsx";
@@ -14,8 +15,8 @@ export default function Interests({ onOpenOrbit, onOpenMusic }) {
       observer.disconnect();
       warm(spotifyPlaylists[0].cover);
       warm(spotifyPlaylists[0].tracks[0]?.art);
-      import("./ArchivePoster").then(m=>m.warmPosters()).catch(()=>{});
-      import("./OrbitalArchive").catch(()=>{});
+      warmPosters();
+
       import("./MusicShowcase").catch(()=>{});
       import("./MediaDetail").catch(()=>{});
     },{rootMargin:"2400px"});

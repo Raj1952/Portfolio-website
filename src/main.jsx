@@ -1,3 +1,4 @@
+import {warmPosters} from "./components/ArchivePoster";
 import React from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App.jsx";
@@ -24,7 +25,7 @@ import "./section-reveals.css";
 if (!navigator.connection?.saveData && !/2g/.test(navigator.connection?.effectiveType || "")) {
   window.addEventListener("load", () => {
     if (!location.hash || location.hash==="#top")
-      import("./components/ArchivePoster").then(m=>m.warmPosters()).catch(()=>{});
+      warmPosters();
     const warm = async () => {
       try {
         const response = await fetch("/slipvault.html", {priority:"low"});
