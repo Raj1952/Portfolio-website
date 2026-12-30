@@ -11,10 +11,11 @@ export default function Interests({ onOpenOrbit, onOpenMusic }) {
     const observer=new IntersectionObserver(entries=>{
       if(!entries.some(entry=>entry.isIntersecting))return;
       observer.disconnect();
+      import("./ArchivePoster").then(m=>m.warmPosters()).catch(()=>{});
       import("./OrbitalArchive").catch(()=>{});
       import("./MusicShowcase").catch(()=>{});
       import("./MediaDetail").catch(()=>{});
-    },{rootMargin:"1100px"});
+    },{rootMargin:"2400px"});
     observer.observe(document.getElementById("beyond-work"));
     return ()=>observer.disconnect();
   },[]);

@@ -1,5 +1,4 @@
-import thumbs from "../data/thumbs.json";
-import fast from "../data/fast.json";
+import ArchivePoster from "./ArchivePoster";
 import { useLayoutEffect, useRef } from "react";
 import {arcSpeed,projection,lensFor,radiusFor,pitch} from "./ArchiveFlight";
 import { animate, stagger } from "animejs";
@@ -214,7 +213,7 @@ export default function ArchiveReel({items, index, onIndex, onRead, playing, red
           if(e.detail&&controls.current?.blocked())return;
           if(i===index)onRead(item);else controls.current?.select(i);
         }}>
-        <span><img style={{backgroundImage:"url("+thumbs[item.cover]+")",backgroundSize:"cover"}} src={Math.abs(distance(i-index,items.length))<=3 ? fast.previews[item.cover]||item.cover : thumbs[item.cover]||item.cover} fetchPriority={i===index?"high":"auto"} draggable="false" alt="" decoding="async"/></span>
+        <span><ArchivePoster item={item} priority={Math.abs(distance(i-index,items.length))<=3?"high":"low"}/></span>
       </button>)}
   </div>;
 }

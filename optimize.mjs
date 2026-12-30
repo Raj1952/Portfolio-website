@@ -12,10 +12,13 @@ async function encode(src,width,height,quality,inline=false){
  await fs.writeFile('public'+url,data);
  return url;
 }
+const posters={};
 for(const {cover} of orbitalAll){
  thumbs[cover]=await encode(cover,108,155,60,true);
  previews[cover]=await encode(cover,380,560,81);
+ posters[cover]=await encode(cover,540,810,86);
 }
+await fs.writeFile('src/data/posters.json',JSON.stringify(posters));
 for(const src of new Set(Object.values(essays).flatMap(x=>x.images))){
  previews[src]=await encode(src,1440,1750,82);
  thumbs[src]=await encode(src,48,50,45,true);
