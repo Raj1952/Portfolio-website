@@ -49,6 +49,10 @@ export default defineConfig({
   preview: { headers },
   build: {
     rollupOptions: {
+      output: {
+        entryFileNames: "assets/js/[name]-[hash].js",
+        chunkFileNames: "assets/js/[name]-[hash].js",
+      },
       input: {
         main: "index.html",
         slipvault: "slipvault.html",
