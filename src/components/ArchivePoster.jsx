@@ -10,11 +10,11 @@ export const archiveOrder = [...orbitalHighlights,...orbitalAll.filter(item=>!fi
 export function warmPosters(){
   if(navigator.connection?.saveData)return;
   const items=archiveOrder;
-  const offsets=[0,1,-1,2,-2,3,-3,4,-4,5,-5,6,-6,7,-7,8,-8,-9];
+  const offsets=[-9,-8,-7,-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6,7,8];
   for(const offset of offsets){
     const {cover}=items[(offset+items.length)%items.length];
     const url=posters[cover]||cover;
-    warm(url);
+    warm(url,offset < -5 ? "auto" : "low");
   }
 }
 

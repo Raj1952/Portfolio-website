@@ -23,9 +23,8 @@ import "./section-reveals.css";
 
 // Warm the game bundle after the first paint without running the game.
 if (!navigator.connection?.saveData && !/2g/.test(navigator.connection?.effectiveType || "")) {
+  if (!location.hash || ["#top","#beyond-work","#orbit"].includes(location.hash)) warmPosters();
   window.addEventListener("load", () => {
-    if (!location.hash || location.hash==="#top")
-      warmPosters();
     const warm = async () => {
       try {
         const response = await fetch("/slipvault.html", {priority:"low"});

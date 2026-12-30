@@ -88,7 +88,7 @@ export default function ArchiveFlight({items,index,finish}){
     {Array.from({length:18},(_,i)=>{
       const offset=i-9;
       const item=items[(index+offset+items.length*2)%items.length];
-      return <div key={i} className="flight-card"><ArchivePoster item={item} priority={Math.abs(offset)<=3?"high":"auto"}/></div>
+      return <div key={i} className="flight-card"><ArchivePoster item={item} priority={i<5 || Math.abs(offset)<=3?"high":"auto"}/></div>
     })}
     <button type="button" onClick={finish} className="flight-skip">Skip ↗</button>
   </div>;

@@ -2,10 +2,10 @@ import fast from '../data/fast.json';
 
 const pending=new Map();
 const recent=new Map();
-export function warm(url){
+export function warm(url,priority="low"){
   if(!url || navigator.connection?.saveData || pending.has(url) || recent.has(url))return;
   const img=new Image();
-  img.fetchPriority='low';
+  img.fetchPriority=priority;
   pending.set(url,img);
   img.src=url;
   img.decode().then(()=>{
