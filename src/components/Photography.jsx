@@ -1,4 +1,7 @@
-import { useRef, useState } from "react";
+import {warm} from "./warmMedia";
+import frames from "../data/frameList.json";
+import fast from "../data/fast.json";
+import { useRef, useState, useEffect } from "react";
 import FadeInSection from "./FadeInSection";
 import { photos } from "../data/content";
 
@@ -11,6 +14,15 @@ export default function Photography() {
   const dialog = useRef(null);
   const [viewing,setViewing]=useState(false);
   const [index, setIndex] = useState(0);
+  useEffect(()=>{
+    const io=new IntersectionObserver(entries=>{
+      if(!entries.some(e=>e.isIntersecting))return;
+      io.disconnect();
+      frames.slice(0,12).forEach(([id])=>warm(fast.previews["/proofs/"+id+".webp"]));
+    },{rootMargin:"800px"});
+    io.observe(document.getElementById("photography"));
+    return ()=>io.disconnect();
+  },[]);
   const move = step => setIndex(i=>(i+step+photos.length)%photos.length);
   return <section id="photography">
     <FadeInSection>

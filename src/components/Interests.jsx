@@ -3,7 +3,8 @@ import fast from "../data/fast.json";
 import FadeInSection from "./FadeInSection.jsx";
 
 
-import { spotifyProfile } from "../data/spotify.js";
+import {warm} from "./warmMedia";
+import { spotifyPlaylists,spotifyProfile } from "../data/spotify.js";
 
 export default function Interests({ onOpenOrbit, onOpenMusic }) {
   useEffect(()=>{
@@ -11,6 +12,8 @@ export default function Interests({ onOpenOrbit, onOpenMusic }) {
     const observer=new IntersectionObserver(entries=>{
       if(!entries.some(entry=>entry.isIntersecting))return;
       observer.disconnect();
+      warm(spotifyPlaylists[0].cover);
+      warm(spotifyPlaylists[0].tracks[0]?.art);
       import("./ArchivePoster").then(m=>m.warmPosters()).catch(()=>{});
       import("./OrbitalArchive").catch(()=>{});
       import("./MusicShowcase").catch(()=>{});

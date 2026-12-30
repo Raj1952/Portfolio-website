@@ -1,4 +1,4 @@
-import thumbs from "../data/thumbs.json";
+import {warmEssay,warm} from "./warmMedia";
 import fast from "../data/fast.json";
 import {useState,useLayoutEffect,useRef,useEffect} from "react";
 import {gsap} from "gsap";
@@ -23,7 +23,7 @@ function Reader({index}){
  const item=orbitalAll[index],next=orbitalAll[(index+1)%orbitalAll.length];
  const {paragraphs,images,sources,preview,edition,format="Manga"}=essays[item.slug];
  const panel=useRef(null),zoom=useRef(null),meter=useRef(null);
- const [large,setLarge]=useState(images[0]);
+ const [large,setLarge]=useState(null);
  const book=item.category==="manga";
  useLayoutEffect(()=>{
   const el=panel.current,root=document.documentElement,overflow=root.style.overflow;
@@ -40,9 +40,9 @@ function Reader({index}){
   });
   return ()=>{media.revert();el.close();root.style.overflow=overflow};
  },[]);
- const photo=(src,i)=><button key={src} className="folio-photo" aria-label={"Enlarge "+item.title+" image "+(i+1)}
+ const photo=(src,i)=><button key={src} className="folio-photo" onPointerEnter={()=>warm(src)} aria-label={"Enlarge "+item.title+" image "+(i+1)}
   onClick={()=>{setLarge(src);zoom.current.showModal()}}>
-  <img src={fast.previews[src]||src} style={{aspectRatio:fast.sizes?.[src],backgroundImage:"url("+thumbs[src]+")",backgroundSize:"cover"}} decoding="async" fetchPriority={i?"auto":"high"} alt={item.title+(book?" artwork":" still")+" "+(i+1)}/><span>＋</span>
+  <img src={fast.previews[src]||src} style={{aspectRatio:fast.sizes?.[src]}} decoding="async" fetchPriority={i?"auto":"high"} alt={item.title+(book?" artwork":" still")+" "+(i+1)}/><span>＋</span>
  </button>;
  return <dialog className={"folio"+(book?" folio-book":"")} ref={panel} aria-labelledby="essay-title"
   onCancel={e=>{if(e.target===panel.current){e.preventDefault();location.hash="#orbit"}}}
@@ -66,8 +66,8 @@ function Reader({index}){
    </div>
    <div className="folio-copy">{paragraphs.slice(2).map(p=><p key={p}>{p}</p>)}
    <details><summary>Image credits</summary>{item.slug==="detroit-become-human"?"From Raj’s original Detroit gallery.":sources.map((url,i)=><a key={url} target="_blank" rel="noopener noreferrer" href={url}>{i+1}. {safeHost(url)} ↗ </a>)}{book&&sources.length===1&&" • Archive cover"}</details></div>
-   <a className="folio-next" href={next.href}><small>Read next　/　{next.title}</small><strong>{next.description} ↗</strong></a>
+   <a className="folio-next" onPointerEnter={()=>warmEssay(next.slug)} onFocus={()=>warmEssay(next.slug)} href={next.href}><small>Read next　/　{next.title}</small><strong>{next.description} ↗</strong></a>
   </article>
-  <dialog ref={zoom} className="folio-zoom" aria-label="Image viewer" onClick={()=>zoom.current.close()}><img style={{backgroundImage:"url("+fast.previews[large]+")",backgroundSize:"contain",backgroundRepeat:"no-repeat",backgroundPosition:"center"}} src={large} alt={item.title}/><button>Close ×</button></dialog>
+  <dialog ref={zoom} className="folio-zoom" aria-label="Image viewer" onClick={()=>zoom.current.close()}>{large && <img key={large} src={large} style={{backgroundImage:"url("+fast.previews[large]+")",backgroundSize:"contain",backgroundRepeat:"no-repeat",backgroundPosition:"center"}}  alt={item.title}/> }<button>Close ×</button></dialog>
  </dialog>
 }

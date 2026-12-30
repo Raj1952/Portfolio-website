@@ -200,3 +200,13 @@ body:has(.archive[open]){overflow:hidden}
  18%,80%{opacity:.8}
  100%{transform:translate(-7%,16%) rotate(5deg);opacity:0}
 }
+
+/* Preserve texture resolution when perspective enlarges a composited card. */
+.arc-reel img,.flight-card img{
+  width:200%;height:200%;position:absolute;left:-50%;top:-50%;
+  scale:.5;opacity:0;transition:opacity .14s ease-out,scale .4s var(--ease-arch);
+}
+.arc-reel img.ready,.flight-card img.ready{opacity:1}
+.flight-card img{border-radius:14px}
+@media(hover:hover){.arc-reel:not([data-drag=true]) button:hover img{scale:.5275}}
+@media(prefers-reduced-motion:reduce){.arc-reel img,.flight-card img{transition:none}}

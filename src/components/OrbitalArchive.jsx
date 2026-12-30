@@ -1,3 +1,4 @@
+import {warmEssay} from "./warmMedia";
 import ArchivePoster, {archiveOrder} from "./ArchivePoster";
 import {useEffect,useLayoutEffect,useRef,useState} from "react";
 import {animate,stagger} from "animejs";
@@ -32,6 +33,10 @@ export default function OrbitalArchive({onClose,bookmark}){
   const [query,setQuery]=useState("");
   const dialog=useRef(null),controls=useRef(null),content=useRef(null);
   const items=groups[filter],active=items[index];
+  useEffect(()=>{
+    const id=setTimeout(()=>warmEssay(active.slug),300);
+    return ()=>clearTimeout(id);
+  },[active.slug]);
   const matches=items.filter(item=>item.title.toLowerCase().includes(query.trim().toLowerCase()));
   useLayoutEffect(()=>{
     const el=dialog.current;
@@ -98,7 +103,7 @@ export default function OrbitalArchive({onClose,bookmark}){
       {grid?<div className="arc-catalogue">
         <input type="search" aria-label="Search titles" placeholder="Search titles" value={query} onChange={e=>setQuery(e.target.value)}/>
         <div className="arc-grid">
-          {matches.map(item=><button className="arc-tile" key={item.id} onClick={()=>read(item)}>
+          {matches.map(item=><button className="arc-tile" onFocus={()=>warmEssay(item.slug)} onPointerEnter={()=>warmEssay(item.slug)} key={item.id} onClick={()=>read(item)}>
             <ArchivePoster item={item} loading="lazy"/><small>{labels[item.category]}</small>{item.title}
           </button>)}
         </div>

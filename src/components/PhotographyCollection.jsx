@@ -1,3 +1,4 @@
+import {warm} from "./warmMedia";
 import fast from "../data/fast.json";
 import {useEffect,useLayoutEffect,useMemo,useRef,useState} from "react";
 import proofs from "../data/proofs.json";
@@ -45,6 +46,11 @@ function Collection({onClose}){
     filter==="All"||p.category===filter),[filter]);
   const rows=useMemo(()=>compose(photos,width,compact),[photos,width,compact]);
   const active=selection?.photos[selection.index];
+  useEffect(()=>{
+    if(!selection)return;
+    const {photos,index}=selection;
+    for(const i of [-1,1])warm(photos[(index+i+photos.length)%photos.length].src);
+  },[selection]);
 
   useLayoutEffect(()=>{
     const el=dialog.current;
@@ -105,7 +111,7 @@ function Collection({onClose}){
       <div className="diary-wall" ref={wall} key="wall">
         {rows.map((row,r)=><div key={row[0].id} className="diary-row" style={{"--row":Math.min(r,3)}}>
           {row.map(photo=><article className="diary-shot" key={photo.id} style={{flex:photo.width/photo.height}}>
-            <button className="open-shot" style={{backgroundImage:"url("+fast.blur?.[preview(photo)]+")",backgroundSize:"cover",backgroundPosition:"center"}} aria-label={"View "+photo.name} onClick={e=>{
+            <button className="open-shot" onPointerEnter={()=>warm(photo.src)} onFocus={()=>warm(photo.src)} style={{backgroundImage:"url("+fast.blur?.[preview(photo)]+")",backgroundSize:"cover",backgroundPosition:"center"}} aria-label={"View "+photo.name} onClick={e=>{
               previous.current=e.currentTarget;
               setSelection({photos,index:photos.indexOf(photo)});
             }}>
