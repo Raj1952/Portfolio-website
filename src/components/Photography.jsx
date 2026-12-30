@@ -18,7 +18,7 @@ export default function Photography() {
     const io=new IntersectionObserver(entries=>{
       if(!entries.some(e=>e.isIntersecting))return;
       io.disconnect();
-      frames.slice(0,12).forEach(([id])=>warm(fast.previews["/proofs/"+id+".webp"]));
+      frames.slice(0,12).forEach(([id])=>warm(devicePixelRatio>1.3 || innerWidth>1550 ? "/proofs/"+id+".webp" : fast.previews["/proofs/"+id+".webp"]));
     },{rootMargin:"800px"});
     io.observe(document.getElementById("photography"));
     return ()=>io.disconnect();

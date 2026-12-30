@@ -1,5 +1,5 @@
 import {useEffect} from "react";
-import fast from "../data/fast.json";
+import posters from "../data/posters.json";
 import FadeInSection from "./FadeInSection.jsx";
 
 
@@ -33,9 +33,9 @@ export default function Interests({ onOpenOrbit, onOpenMusic }) {
           <div className="bw-portal-grid">
             <button type="button" className="bw-portal-card bw-portal-card--orbit" onClick={onOpenOrbit}>
               <div className="bw-portal-preview" aria-hidden="true">
-                <img loading="lazy" src={fast.previews["/media/covers/game-clair-obscur-expedition-33.jpg"]||"/media/covers/game-clair-obscur-expedition-33.jpg"} alt="" className="bw-fan-1" />
-                <img loading="lazy" src={fast.previews["/media/covers/anime-frieren-beyond-journey-s-end.jpg"]||"/media/covers/anime-frieren-beyond-journey-s-end.jpg"} alt="" className="bw-fan-2" />
-                <img loading="lazy" src={fast.previews["/media/covers/manga-chainsaw-man.jpg"]||"/media/covers/manga-chainsaw-man.jpg"} alt="" className="bw-fan-3" />
+                <img loading="lazy" src={posters["/media/covers/game-clair-obscur-expedition-33.jpg"]||"/media/covers/game-clair-obscur-expedition-33.jpg"} alt="" className="bw-fan-1" />
+                <img loading="lazy" src={posters["/media/covers/anime-frieren-beyond-journey-s-end.jpg"]||"/media/covers/anime-frieren-beyond-journey-s-end.jpg"} alt="" className="bw-fan-2" />
+                <img loading="lazy" src={posters["/media/covers/manga-chainsaw-man.jpg"]||"/media/covers/manga-chainsaw-man.jpg"} alt="" className="bw-fan-3" />
               </div>
               <div className="bw-portal-body">
                 <span className="bw-portal-kicker">

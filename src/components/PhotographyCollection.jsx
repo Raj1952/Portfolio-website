@@ -111,12 +111,16 @@ function Collection({onClose}){
       <div className="diary-wall" ref={wall} key="wall">
         {rows.map((row,r)=><div key={row[0].id} className="diary-row" style={{"--row":Math.min(r,3)}}>
           {row.map(photo=><article className="diary-shot" key={photo.id} style={{flex:photo.width/photo.height}}>
-            <button className="open-shot" onPointerEnter={()=>warm(photo.src)} onFocus={()=>warm(photo.src)} style={{backgroundImage:"url("+fast.blur?.[preview(photo)]+")",backgroundSize:"cover",backgroundPosition:"center"}} aria-label={"View "+photo.name} onClick={e=>{
+            <button className="open-shot" onPointerEnter={()=>warm(photo.src)} onFocus={()=>warm(photo.src)} aria-label={"View "+photo.name} onClick={e=>{
               previous.current=e.currentTarget;
               setSelection({photos,index:photos.indexOf(photo)});
             }}>
               <img alt={photo.name} width={photo.width} height={photo.height} src={fast.previews[preview(photo)]||preview(photo)}
-                loading={r<3?"eager":"lazy"} decoding="async"/>
+                srcSet={fast.previews[preview(photo)] && photo.width>520
+                  ? `${fast.previews[preview(photo)]} ${Math.round(Math.min(520,580*photo.width/photo.height))}w, ${preview(photo)} ${photo.width}w`
+                  : undefined}
+                sizes={Math.ceil(width*(photo.width/photo.height)/row.reduce((n,p)=>n+p.width/p.height,0))+"px"}
+                loading={r<4?"eager":"lazy"} decoding="async"/>
               <span>{photo.name} ↗</span>
             </button>
           </article>)}
@@ -148,7 +152,7 @@ function Collection({onClose}){
           setZoom(!zoom);
           requestAnimationFrame(()=>plane.scrollTo(zoom?0:2*x-rect.width/2,zoom?0:2*y-rect.height/2));
         }} aria-label={zoom?"Zoom out":"Zoom in"}>
-          <img src={active.src} alt={active.name} style={{backgroundImage:"url("+(fast.previews[preview(active)]||preview(active))+")"}}/>
+          <img src={active.src} alt={active.name}/>
         </button>
       </div>
       <footer>
