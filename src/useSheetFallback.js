@@ -20,7 +20,22 @@ export function useSheetFallback(){
       const frame=seconds=>scroll.raf(seconds*1000);
       gsap.ticker.add(frame);
       scroll.on("scroll",ScrollTrigger.update);
-      return ()=>{gsap.ticker.remove(frame);scroll.destroy()};
+      // Replace pending wheel inertia with a single anchor scroll, honoring scroll-margin.
+      function navigate(event){
+        if(event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const link=event.target.closest?.('a[href^="#"]');
+        const target=link && document.getElementById(link.hash.slice(1));
+        if(!target?.matches(".content > section, .content > footer")) return;
+        event.preventDefault();
+        if(location.hash!==link.hash) history.pushState(null,"",link.hash);
+        scroll.scrollTo(target,{duration:.75,easing:t=>1-(1-t)**4});
+      }
+      document.addEventListener("click",navigate);
+      return ()=>{
+        document.removeEventListener("click",navigate);
+        gsap.ticker.remove(frame);
+        scroll.destroy();
+      };
     });
     return ()=>media.revert();
   },[]);
@@ -41,7 +56,7 @@ export function useSheetFallback(){
         gsap.set(sheet,{overflow:"hidden"});
         gsap.set(body,{transition:"none",opacity:1,transform:"none"});
         if(id==="photography"){
-          const travel=()=>Math.min(innerHeight,sheet.offsetHeight);
+          const travel=()=>Math.min(innerHeight-parseFloat(getComputedStyle(sheet).scrollMarginTop),sheet.offsetHeight);
           gsap.timeline({defaults:{ease:"none"},scrollTrigger:{
             trigger:sheet,start:"top bottom",end:()=>"+="+travel(),scrub:true,invalidateOnRefresh:true
           }}).fromTo(body,{y:()=>-.87*travel()},{y:0},0)

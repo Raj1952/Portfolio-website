@@ -67,32 +67,39 @@ body:has(.case-dialog[open]){overflow:hidden}
 .case-dialog .cs-modal-stage{background:var(--paper)}
 .case-dialog .cs-modal-title{font:600 clamp(24px,2vw,38px)/1.1 var(--font-arch);letter-spacing:-.035em}
 .case-dialog .cs-modal-link{background:var(--ink);color:white}
+/* Fit the photo controls and both portals below the fixed navigation.
+   Bound vertical space by height, especially on wide laptop displays. */
+.content > section:is(#photography,#beyond-work){padding-block:clamp(28px,4svh,60px) clamp(36px,5svh,72px)}
 #photography{background:#1b1920;color:#faf9ef;padding-inline:0}
+@media(min-width:761px){
+ #photography .section-title,#beyond-work .section-title{font-size:clamp(44px,min(8vw,11svh),120px)}
+ #photography .photo-heading{margin-bottom:clamp(14px,3svh,40px)}
+}
 #photography .photo-heading{padding-inline:var(--gutter)}
 #photography .section-title,#photography .section-title:before{color:var(--paper)}
-.film{--frame:min(38vw,64vh);position:relative;height:calc(var(--frame)*.95);overflow:hidden;perspective:1100px;touch-action:pan-y;user-select:none}
+.film{--frame:min(38vw,54svh);position:relative;height:calc(var(--frame)*.95);overflow:hidden;perspective:1100px;touch-action:pan-y;user-select:none}
 .film button{position:absolute;top:5%;left:50%;width:var(--frame);height:90%;border:0;background:#333;overflow:hidden;transform:translateX(-50%) translate3d(calc(var(--offset)*90%),0,calc(var(--depth)*-115px)) rotateY(calc(var(--offset)*-26deg));transition:transform .78s cubic-bezier(.21,.82,.2,1),opacity .35s;opacity:clamp(0,calc(1.25 - var(--depth)*.36),1)}
 .film img{width:100%;height:100%;object-fit:cover;display:block;transition:scale .65s var(--ease-arch)}
 .film button:hover img{scale:1.045}
 .film button[aria-hidden=false]{cursor:zoom-in}
-.film-controls{display:flex;justify-content:center;align-items:center;gap:24px;margin-top:28px}
+.film-controls{display:flex;justify-content:center;align-items:center;gap:24px;margin-top:clamp(10px,2svh,24px)}
 .film-controls button{width:52px;height:52px;border:1px solid #ffffff80;border-radius:50%;font:24px Arial;color:inherit;background:none;transition:.3s}
 .film-controls button:hover{background:var(--paper);color:var(--ink)}
 .film-controls span{font:14px var(--font-mono);min-width:260px;text-align:center}
 .viewer button{border-color:#fff8}
 
 #beyond-work{background:#f9d2bc}
-#beyond-work .bw-head{justify-content:center;text-align:center;margin:0 0 5vw}
+#beyond-work .bw-head{justify-content:center;text-align:center;margin:0 0 clamp(20px,4svh,52px)}
 #beyond-work .bw-head .section-title{width:auto}
 #beyond-work .bw-portal-grid{gap:0}
-#beyond-work .bw-portal-card{background:none;color:var(--ink);border:0;align-items:center;text-align:center;border-radius:0;transform:none;gap:4vw;padding:3vw 4vw;overflow:visible}
+#beyond-work .bw-portal-card{background:none;color:var(--ink);border:0;align-items:center;text-align:center;border-radius:0;transform:none;gap:clamp(22px,3.5svh,50px);padding:clamp(12px,2svh,28px) 4vw;overflow:visible}
 #beyond-work .bw-portal-card+.bw-portal-card{border-left:1px solid #16151a70}
 #beyond-work .bw-portal-body{align-items:center;max-width:38ch}
 #beyond-work .bw-portal-body>*{color:inherit}
-#beyond-work .bw-portal-body h3{font:400 clamp(36px,4vw,82px) Anton;text-transform:uppercase}
+#beyond-work .bw-portal-body h3{font:400 clamp(36px,min(4vw,6svh),72px) Anton;text-transform:uppercase}
 #beyond-work .bw-portal-body p{font:16px/1.4 var(--font-arch)}
 #beyond-work .bw-portal-cta{border-bottom:1px solid;font:600 15px var(--font-arch)}
-#beyond-work .bw-portal-preview{height:clamp(185px,18vw,340px);perspective:850px}
+#beyond-work .bw-portal-preview{height:clamp(160px,min(18vw,26svh),300px);perspective:850px}
 #beyond-work .bw-portal-preview>img{height:90%;width:auto;aspect-ratio:2/3;border-radius:3px}
 #beyond-work .bw-vinyl-peek{height:100%;width:auto;aspect-ratio:1;background:repeating-radial-gradient(#17151a 0 3px,#34313b 4px 5px);transform:rotateX(18deg) rotateZ(-15deg);transition:transform 1.2s var(--ease-arch)}
 #beyond-work .bw-vinyl-peek img{width:40%;height:40%;border:5px solid var(--paper)}
@@ -138,9 +145,12 @@ body:has(.case-dialog[open]){overflow:hidden}
  .film-controls span{min-width:0;width:55%;font-size:12px}
  .film-controls button{width:44px;height:44px}
  #beyond-work .bw-portal-grid{grid-template-columns:1fr}
- #beyond-work .bw-portal-card{gap:26px;padding:34px 0}
+ #beyond-work .bw-portal-card{gap:20px;padding:26px 0}
  #beyond-work .bw-portal-card+.bw-portal-card{border-left:0;border-top:1px solid #16151a70}
- #beyond-work .bw-portal-preview>img{width:26vw}
+ #beyond-work .bw-portal-preview{height:clamp(145px,40vw,200px)}
+ #beyond-work .bw-portal-preview>img{width:min(25vw,124px)}
+ #beyond-work .bw-portal-card:last-child{padding-bottom:0}
+ #beyond-work .bw-head{margin-bottom:6px}
  .footer .credits{margin:32px 0 0;gap:14px;font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){.content .fade-in-section:not(.is-visible){transform:none;opacity:1}}
@@ -195,4 +205,13 @@ body:has(.case-dialog[open]){overflow:hidden}
  .directory .project-line[data-current=true]{padding-left:0}
  .directory .project-line[data-current=true] span{transform:translateX(8px)}
  .directory .project-line small{text-align:center}
+}
+
+@media(max-height:540px) and (orientation:landscape){
+ .content > section#photography{padding-block:14px 24px}
+ #photography .section-title{font-size:min(6vw,9svh)}
+ #photography .photo-heading{margin-bottom:8px;gap:8px}
+ #photography .film{--frame:48svh;height:45svh}
+ #photography .film-controls{margin-top:6px}
+ #photography .film-controls button{width:44px;height:44px}
 }

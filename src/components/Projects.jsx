@@ -20,6 +20,16 @@ export default function Projects({onPlay}) {
   const [selected,setSelected]=useState(null);
   const [preview,setPreview]=useState(projects[0]);
   const dialog=useRef(null);
+  const hoverTimer=useRef();
+  function cancelHover(){ clearTimeout(hoverTimer.current) }
+  useEffect(()=>()=>clearTimeout(hoverTimer.current),[]);
+  function previewOnHover(event, project){
+    cancelHover();
+    // Avoid constructing a new 3D model for every row that passes under
+    // a stationary pointer during a fast scroll.
+    if(event.pointerType!=="touch" && project!==preview)
+      hoverTimer.current=setTimeout(()=>setPreview(project),75);
+  }
   const visible=projects.filter(p=>filter==="All"||p.category===filter);
   const index=projects.indexOf(preview);
   function stepPreview(direction){
@@ -55,7 +65,9 @@ export default function Projects({onPlay}) {
               onClick={()=>{setFilter(f);setPreview(projects.find(p=>f==="All"||p.category===f))}}>{f}</button>)}
           </div>
           {visible.map(p=><div className="project-entry" key={p.id}><button className="project-line" data-platform
-            data-current={p===preview} onPointerEnter={()=>setPreview(p)} onFocus={()=>setPreview(p)}
+            data-current={p===preview} onPointerEnter={event=>previewOnHover(event,p)}
+            onPointerLeave={cancelHover} onPointerCancel={cancelHover}
+            onFocus={()=>{cancelHover();setPreview(p)}}
             onClick={()=>setSelected(p)}>
             <small>0{projects.indexOf(p)+1}</small><span>{p.name}</span><b>↗</b>
           </button>

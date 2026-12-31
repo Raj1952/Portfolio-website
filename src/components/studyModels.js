@@ -281,7 +281,7 @@ export function buildStudy(id) {
 // Project the leather onto one sphere, rolling the edges gently into each seam.
 function matchBall(){
  const ico=new T.IcosahedronGeometry(1,0),pos=ico.attributes.position;
- const corners=new Map(),faces=[],vertices=[],colors=[];
+ const corners=new Map(),faces=[];
  const cut=(a,b)=>a.clone().lerp(b,1/3).normalize();
  for(let i=0;i<pos.count;i+=3){
    const v=[0,1,2].map(k=>new T.Vector3().fromBufferAttribute(pos,i+k));
@@ -300,28 +300,43 @@ function matchBall(){
    const angle=p=>Math.atan2(p.dot(v),p.clone().sub(a).dot(u));
    faces.push(points.sort((p,q)=>angle(p)-angle(q)));
  }
+ // Build each shared patch vertex once, then expand the triangles to keep
+ // the original flat normals without allocating vectors per triangle.
+ const steps=[0,.25,.5,.72,.87,.94,.975,.99,1];
+ const edges=faces.reduce((sum,face)=>sum+face.length,0);
+ const vertices=new Float32Array(edges*8*15*3*3),colors=new Float32Array(vertices.length);
+ const point=new T.Vector3(),patch=new Float32Array(81*3),tones=new Float32Array(81*3);
+ let offset=0;
+ function emit(index){
+   for(let i=index*3;i<index*3+3;i++){
+     vertices[offset]=patch[i];
+     colors[offset++]=tones[i];
+   }
+ }
  for(const face of faces){
    const center=face.reduce((acc,v)=>acc.add(v),new T.Vector3()).normalize();
    const tint=new T.Color(face.length===5?0x151620:0xfffdf6);
    for(let i=0;i<face.length;i++){
      const a=face[i],b=face[(i+1)%face.length];
-     const steps=[0,.25,.5,.72,.87,.94,.975,.99,1];
-     const vertex=(r,f)=>{
-       const seam=T.MathUtils.smoothstep(r,.94,1);
-       const p=a.clone().lerp(b,f).lerp(center,1-r).normalize().multiplyScalar(.765-.009*seam);
-       vertices.push(...p.toArray());
-       colors.push(...tint.clone().multiplyScalar(1-.91*seam).toArray());
-     };
+     for(let j=0;j<steps.length;j++){
+       const r=steps[j],seam=T.MathUtils.smoothstep(r,.94,1);
+       const color=tint.clone().multiplyScalar(1-.91*seam);
+       for(let k=0;k<=8;k++){
+         const start=(j*9+k)*3;
+         point.copy(a).lerp(b,k/8).lerp(center,1-r).normalize().multiplyScalar(.765-.009*seam).toArray(patch,start);
+         color.toArray(tones,start);
+       }
+     }
      for(let j=0;j<8;j++)for(let k=0;k<8;k++){
-       const r=steps[j],s=steps[j+1],u=k/8,v=(k+1)/8;
-       vertex(r,u);vertex(s,u);vertex(s,v);
-       if(j){vertex(r,u);vertex(s,v);vertex(r,v)}
+       const p=j*9+k;
+       emit(p);emit(p+9);emit(p+10);
+       if(j){emit(p);emit(p+10);emit(p+1)}
      }
    }
  }
  const geo=new T.BufferGeometry();
- geo.setAttribute("position",new T.Float32BufferAttribute(vertices,3));
- geo.setAttribute("color",new T.Float32BufferAttribute(colors,3));
+ geo.setAttribute("position",new T.BufferAttribute(vertices,3));
+ geo.setAttribute("color",new T.BufferAttribute(colors,3));
  geo.computeVertexNormals();
  return new T.Mesh(geo,new T.MeshStandardMaterial({vertexColors:true,roughness:.64}));
 }

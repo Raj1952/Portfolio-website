@@ -44,7 +44,7 @@ export default function Study({ index }) {
       } else object.rotation.set(current===4?.49:.16,-.18,0);
       shapes.get(current).userData.tick(media.matches?.6:elapsed);
       renderer.render(scene,camera);
-      canvas.classList.add("rendered");
+      if(!canvas.classList.contains("rendered")) canvas.classList.add("rendered");
       if(visible&&!media.matches)frame=requestAnimationFrame(draw);
     }
     // A fullscreen dialog can occlude the canvas without changing its intersection.
@@ -61,8 +61,12 @@ export default function Study({ index }) {
       if(visible&&!covered)frame=requestAnimationFrame(draw);
     }
     const resize=new ResizeObserver(()=>{
-      renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));
-      renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);
+      const w=canvas.clientWidth,h=canvas.clientHeight;
+      const ratio=Math.min(devicePixelRatio,1.25);
+      if(!w||!h)return;
+      if(renderer.getPixelRatio()!==ratio)renderer.setPixelRatio(ratio);
+      if(canvas.width!==Math.floor(w*ratio)||canvas.height!==Math.floor(h*ratio))
+        renderer.setSize(w,h,false);
       refresh();
     });
     const view=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh()});

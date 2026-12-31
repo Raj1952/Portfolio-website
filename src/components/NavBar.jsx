@@ -1,3 +1,4 @@
+import "./NavBar.css";
 import SlipvaultGate from "./SlipvaultGate";
 import { useEffect, useState } from "react";
 
@@ -9,18 +10,29 @@ export default function NavBar({ hidden,play }) {
   const [open,setOpen] = useState(false);
   const [active,setActive] = useState("");
   useEffect(() => {
+    const sections = chapters.map(([id]) => document.getElementById(id)).filter(Boolean);
+    let current, pastCover, scrolled;
     function update() {
-      const visible = chapters.filter(([id]) => document.getElementById(id)?.getBoundingClientRect().top < innerHeight * .42);
-      setActive(visible.at(-1)?.[0] || "");
-      document.body.classList.toggle("past-cover",scrollY > innerHeight * .65);
-      document.body.classList.toggle("scrolled",scrollY > 50);
+      const threshold = innerHeight * .42;
+      const next = sections.findLast(section => section.getBoundingClientRect().top < threshold)?.id || "";
+      if (next !== current) setActive(current = next);
+      if (pastCover !== (scrollY > innerHeight * .65)) {
+        pastCover = scrollY > innerHeight * .65;
+        document.body.classList.toggle("past-cover",pastCover);
+      }
+      if (scrolled !== (scrollY > 50)) {
+        scrolled = scrollY > 50;
+        document.body.classList.toggle("scrolled",scrolled);
+      }
     }
     function escape(e) { if(e.key === "Escape") setOpen(false); }
     update();
     window.addEventListener("scroll",update,{passive:true});
+    window.addEventListener("resize",update);
     window.addEventListener("keydown",escape);
     return () => {
       window.removeEventListener("scroll",update);
+      window.removeEventListener("resize",update);
       window.removeEventListener("keydown",escape);
     };
   },[]);

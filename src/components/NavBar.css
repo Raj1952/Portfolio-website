@@ -1,0 +1,15 @@
+/* A single measurement for the settled header and every in-page destination. */
+:root { --mast-height: 74px; }
+@media (max-width: 800px) {
+  :root { --mast-height: 72px; }
+}
+
+body.scrolled .mast, body .mast.expanded {
+  height: var(--mast-height);
+  background: #f4f3ec;
+  backdrop-filter: none;
+}
+
+.content > section:not(#top) {
+  scroll-margin-top: var(--mast-height);
+}

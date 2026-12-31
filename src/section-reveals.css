@@ -30,7 +30,8 @@ html.lenis.lenis-smooth { scroll-behavior:auto }
       --size: .946;
     }
     #photography {
-      z-index: 3; view-timeline: --film-in; --enter: --film-in;
+      z-index: 3; view-timeline: --film-in;
+      view-timeline-inset: var(--mast-height) 0; --enter: --film-in;
       --cut: record-lift; --next: --play-in;
       --size: 1.045;
     }
