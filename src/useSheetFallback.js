@@ -22,6 +22,10 @@ export function useSheetFallback(){
       scroll.on("scroll",ScrollTrigger.update);
       return ()=>{gsap.ticker.remove(frame);scroll.destroy()};
     });
-    return ()=>media.revert();
+    // Accordion and filter changes shift the next section's scroll coordinates.
+    const refresh = gsap.delayedCall(.12, () => ScrollTrigger.refresh()).pause();
+    const observer = new ResizeObserver(()=>refresh.restart(true));
+    observer.observe(document.getElementById("main"));
+    return ()=>{observer.disconnect();refresh.kill();media.revert()};
   },[]);
 }

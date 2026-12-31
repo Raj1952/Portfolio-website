@@ -76,7 +76,7 @@ export default function App() {
         <Experience />
         <SectionReveal index={2} />
         <Projects onPlay={play} />
-        <SectionReveal shutter />
+        <SectionReveal photography />
         <Photography />
         <SectionReveal index={4} />
         <Interests

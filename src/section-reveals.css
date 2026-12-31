@@ -1,8 +1,36 @@
-/* Wheel interpolation already runs on the GSAP clock. */
-html.lenis.lenis-smooth { scroll-behavior:auto }
-.section-origin {position:relative;height:1px;margin-bottom:-1px;transform-origin:top;pointer-events:none}
-.content > :is(section,.endpaper) {z-index:auto;position:relative;isolation:isolate}
+html.lenis.lenis-smooth {scroll-behavior:auto}
 .content {overflow-x:clip}
+.content > section {position:relative;isolation:isolate}
 .content #about,.content #projects,.playground-sheet {background:var(--navy)}
 .playground-sheet {position:relative}
 .content #beyond-work {z-index:2}
+.section-origin {height:0;position:relative;pointer-events:none;z-index:3}
+.section-origin canvas {display:block;width:100%;image-rendering:pixelated}
+@media(prefers-reduced-motion:reduce){.section-origin{display:none}}
+
+@media(prefers-reduced-motion:no-preference){
+  /* Keep the anchor and sticky layout in flow. Only the contents travel
+     behind the preceding sheet, on the same clock as the footer. */
+  .content > .section-origin + section {overflow:clip}
+  @supports (animation-timeline:view()){
+    .content > .section-origin + section {view-timeline-name:--uncover}
+    .content > .section-origin + section > .fade-in-section {
+      animation:uncover linear backwards;
+      animation-timeline:--uncover;
+      animation-range:entry 0% entry 100%;
+    }
+    @keyframes uncover {
+      from {translate:0 max(-87%,-87dvh)}
+      to {translate:0 0}
+    }
+    .content #photography .film {
+      animation:pull-back linear backwards;
+      animation-timeline:--uncover;
+      animation-range:entry 0% entry 100%;
+    }
+    @keyframes pull-back {
+      from {scale:1.52}
+      to {scale:1}
+    }
+  }
+}
