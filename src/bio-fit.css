@@ -1,0 +1,9 @@
+@media(min-width:801px) {
+  .bio-layout .portrait {width:min(96%,57svh);justify-self:center;margin:0}
+  .bio-copy p:first-of-type {font-size:clamp(26px,min(3vw,5.8svh),58px);margin:3svh 0 2svh}
+  .bio-copy p+p {font-size:clamp(16px,min(1.22vw,2.35svh),22px)}
+  .chronology summary {padding-block:2.25svh}
+  .chronology summary strong {font-size:clamp(26px,min(3vw,5.5svh),58px)}
+  .chronology .role ul {margin-bottom:2svh}
+  .content #experience .chronology summary {animation-range:entry 0% cover 12svh}
+}

@@ -29,6 +29,9 @@ import "./archive.css";
 
 import "./chapter-motion.css";
 import "./section-reveals.css";
+import "./viewport.css";
+import "./bio-fit.css";
+import "./work-fit.css";
 
 // Warm the game bundle after the first paint without running the game.
 if (!navigator.connection?.saveData && !/2g/.test(navigator.connection?.effectiveType || "")) {

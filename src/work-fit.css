@@ -1,0 +1,19 @@
+/* Reserve the same vertical budget for the study and the full index. */
+@media (min-width: 1000px) and (min-height: 600px) {
+  #projects .work-head { margin-bottom: 3svh; }
+  #projects .work-index {
+    --study-tail: 0px;
+    --index-height: calc(77svh - var(--mast-height));
+    grid-template-columns: min(40%, var(--index-height)) 1fr;
+    gap: 5%;
+  }
+  #projects .study-stage { max-width: var(--index-height); }
+  #projects .directory .cs-filters { margin: 0 0 1.6svh; gap: 8px; }
+  #projects .directory .cs-filter { padding: 8px 12px; line-height: 16px; }
+  #projects .directory .project-line {
+    min-height: max(44px, calc((var(--index-height) - 1.6svh - 36px) / 7));
+    padding-block: 5px;
+    font-size: clamp(18px, min(1.93vw, 3.9svh), 36px);
+  }
+  #projects :is(.directory, .study-stage) { animation-range: entry 0% cover 27svh; }
+}

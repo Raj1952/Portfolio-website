@@ -59,3 +59,20 @@
   @keyframes contact-reveal{from{transform:translateY(max(-87%,-87dvh))}to{transform:translateY(0)}}
  }
 }
+
+.endpaper .end-inner {min-height:calc(100dvh - var(--mast-height));display:flex;flex-direction:column}
+.end-invite {flex:1}
+@media(min-width:721px) {
+ .end-invite {padding-block:4svh}
+ .endpaper .letter-title {font-size:min(14vw,28svh,238px)}
+ .endpaper .bud {max-width:45svh}
+ .end-index {padding-block:3.5svh}
+ .end-index strong {font-size:clamp(32px,min(4vw,7svh),70px)}
+}
+@media(max-width:720px) {
+ .end-invite {display:flex;align-items:center}
+ .endpaper .bud {top:50%;translate:0 -90%}
+}
+@supports(animation-timeline:view()){
+ .endpaper {view-timeline-inset:var(--mast-height) 0}
+}

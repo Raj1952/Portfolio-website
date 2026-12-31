@@ -1,0 +1,41 @@
+/* The visible page begins below the settled mast. Never clip longer content. */
+.content > section:not(#top) {
+  min-height:calc(100dvh - var(--mast-height));
+}
+.content #photography .photo-heading {padding-inline:0}
+@media (min-width: 801px) {
+  .content > section:not(#top) {
+    padding-block:4svh;
+  }
+  .content > section:not(#top) .section-title {
+    font-size:clamp(40px,min(6.2vw,10svh),120px);
+  }
+  .content > :is(#photography,#beyond-work) > .fade-in-section {
+    min-height:calc(100dvh - var(--mast-height) - 8svh);
+    display:flex;
+    flex-direction:column;
+  }
+  #photography .film {
+    --frame:min(40vw,56svh);
+    margin-block:auto;
+  }
+  #photography .film-controls {margin-top:1svh}
+  #beyond-work .bw-portal-grid {margin-block:auto}
+}
+@media (max-width:800px) {
+  .content > section#photography > .fade-in-section {
+    min-height:calc(100dvh - var(--mast-height) - 120px);
+    display:flex;
+    flex-direction:column;
+    justify-content:space-evenly;
+  }
+}
+
+@media(max-width:760px) and (orientation:portrait) {
+  .content > section#beyond-work {padding-block:3svh}
+  #beyond-work .bw-portal-card {padding-block:1.7svh;gap:12px}
+  #beyond-work .bw-portal-preview {min-height:0;height:clamp(112px,15svh,172px)}
+  #beyond-work .bw-portal-preview > img {width:clamp(66px,9svh,104px);height:auto}
+  #beyond-work .bw-portal-body {gap:9px}
+  #beyond-work .bw-portal-body h3 {font-size:clamp(29px,4svh,36px)}
+}
