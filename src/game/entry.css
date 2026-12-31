@@ -3,6 +3,7 @@
 .vault-entry:before{content:"";position:absolute;inset:0;background:#aaa9a6;animation:ink-in .65s .36s both}
 .vault-entry i{position:absolute;width:48px;height:48px;left:var(--ox);top:var(--oy);mask:url(/rj.svg) center/contain no-repeat;background:#ffda25;pointer-events:none;animation:spin-in .85s both}
 .vault-entry iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0}
+.vault-entry iframe:not(.loaded){pointer-events:none}
 .vault-entry iframe.loaded{animation:arrive .6s cubic-bezier(.2,.7,.2,1) both}
 @keyframes iris{from{clip-path:circle(0 at var(--ox) var(--oy))}to{clip-path:circle(143vmax at var(--ox) var(--oy))}}
 @keyframes ink-in{to{opacity:0}}

@@ -91,6 +91,10 @@ export default function MusicShowcase({onClose}) {
     setCurrentTime(0);
     setDuration(30);
     setCanSeek(false);
+    // A second src assignment aborts playback started by a touch gesture.
+    if (activePreviewUrl && audioRef.current && audioRef.current.getAttribute("src") !== activePreviewUrl) {
+      audioRef.current.src = activePreviewUrl;
+    }
     if (!activePreviewUrl && audioRef.current) {
       audioRef.current.pause();
       audioRef.current.removeAttribute("src");
@@ -110,7 +114,8 @@ export default function MusicShowcase({onClose}) {
       if (!audio.src || audio.src !== activePreviewUrl) audio.src = activePreviewUrl;
       audio.play()
         .then(() => setIsPlaying(true))
-        .catch(() => {
+        .catch(error => {
+          if(error.name==="AbortError") return;
           setIsPlaying(false);
           setAudioErr("Preview blocked. Click Play again or open in Spotify.");
         });
@@ -149,14 +154,15 @@ export default function MusicShowcase({onClose}) {
         audio.muted = muted;
         audio.play()
           .then(() => setIsPlaying(true))
-          .catch(() => {
+          .catch(error => {
+            if(error.name==="AbortError") return;
             setIsPlaying(false);
             setAudioErr("Tap Play to start audio preview.");
           });
       }
     } else if (audio) {
       audio.pause();
-      audio.removeAttribute("src");
+      audio.src = tr.previewUrl;
       setIsPlaying(false);
     }
   };
@@ -170,7 +176,12 @@ export default function MusicShowcase({onClose}) {
   const skipTrack = (dir) => {
     const tracks = currentPlaylist.tracks;
     if (!tracks.length) return;
-    playSelection(playlistIdx, (trackIdx + dir + tracks.length) % tracks.length, isPlaying);
+    for (let step=1; step<tracks.length; step++) {
+      const next=(trackIdx + dir*step + tracks.length) % tracks.length;
+      if (!tracks[next].previewUrl) continue;
+      playSelection(playlistIdx,next,!audioRef.current.paused);
+      return;
+    }
   };
 
   const stepDeck = (dir) => {
@@ -226,7 +237,7 @@ export default function MusicShowcase({onClose}) {
       onCancel={e=>{e.preventDefault();onClose()}} onKeyDown={handleKeyDown}>
       <audio
         ref={audioRef}
-        preload="metadata" src={activePreviewUrl||undefined}
+        preload="metadata"
         onPlay={()=>setIsPlaying(true)}
         onPause={()=>setIsPlaying(false)}
         onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}

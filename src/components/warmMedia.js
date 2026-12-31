@@ -10,7 +10,7 @@ export function warm(url,priority="low"){
   img.src=url;
   img.decode().then(()=>{
     recent.set(url,img);
-    if(recent.size>24)recent.delete(recent.keys().next().value);
+    if(recent.size>(innerWidth<680 ? 8 : 24))recent.delete(recent.keys().next().value);
   }).catch(()=>{}).finally(()=>pending.delete(url));
 }
 export async function warmEssay(slug){
