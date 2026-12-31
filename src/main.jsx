@@ -9,6 +9,15 @@ import "./cinema.css";
 import "./garden.css";
 import "./chapters.css";
 
+// Direct essay visits share the same reader as legacy archive bookmarks.
+const story = location.pathname.match(/^\/stories\/([a-z0-9-]+)$/);
+if (story) {
+  if (!location.hash) history.replaceState(null,"",location.pathname+location.search+"#log/"+story[1]);
+  window.addEventListener("hashchange",()=>{
+    if (location.pathname.startsWith("/stories/")) location.replace("/"+location.hash);
+  },{once:true});
+}
+
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <App />

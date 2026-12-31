@@ -66,7 +66,7 @@ function Reader({index}){
    </div>
    <div className="folio-copy">{paragraphs.slice(2).map(p=><p key={p}>{p}</p>)}
    <details><summary>Image credits</summary>{item.slug==="detroit-become-human"?"From Raj’s original Detroit gallery.":sources.map((url,i)=><a key={url} target="_blank" rel="noopener noreferrer" href={url}>{i+1}. {safeHost(url)} ↗ </a>)}{book&&sources.length===1&&" • Archive cover"}</details></div>
-   <a className="folio-next" onPointerEnter={()=>warmEssay(next.slug)} onFocus={()=>warmEssay(next.slug)} href={next.href}><small>Read next　/　{next.title}</small><strong>{next.description} ↗</strong></a>
+   <a className="folio-next" onPointerEnter={()=>warmEssay(next.slug)} onFocus={()=>warmEssay(next.slug)} href={"/stories/"+next.slug} onClick={e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){e.preventDefault();location.hash=next.href}}}><small>Read next　/　{next.title}</small><strong>{next.description} ↗</strong></a>
   </article>
   <dialog ref={zoom} className="folio-zoom" aria-label="Image viewer" onClick={()=>zoom.current.close()}>{large && <img onError={retryImage} key={large} src={large} style={{backgroundImage:"url("+fast.previews[large]+")",backgroundSize:"contain",backgroundRepeat:"no-repeat",backgroundPosition:"center"}}  alt={item.title}/> }<button>Close ×</button></dialog>
  </dialog>
