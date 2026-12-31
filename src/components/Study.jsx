@@ -69,6 +69,14 @@ export default function Study({ index }) {
         renderer.setSize(w,h,false);
       refresh();
     });
+    // Prepare one frame before the study enters the viewport. The regular
+    // observer alone starts continuous rendering.
+    const prepare=new IntersectionObserver(([entry])=>{
+      if(!entry.isIntersecting)return;
+      prepare.disconnect();
+      if(!visible && !covered && current===-1) draw(performance.now());
+    },{rootMargin:"750px 0px"});
+    prepare.observe(canvas);
     const view=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh()});
     function move(e){
       const rect=canvas.getBoundingClientRect();
@@ -85,7 +93,7 @@ export default function Study({ index }) {
     canvas.addEventListener("pointerleave",reset);
     return ()=>{
       cancelAnimationFrame(frame);
-      resize.disconnect();view.disconnect();change.disconnect();
+      prepare.disconnect();resize.disconnect();view.disconnect();change.disconnect();
       canvas.removeEventListener("pointermove",move);
       canvas.removeEventListener("pointerleave",reset);
       media.removeEventListener("change",refresh);

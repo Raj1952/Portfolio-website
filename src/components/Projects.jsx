@@ -21,6 +21,12 @@ export default function Projects({onPlay}) {
   const [preview,setPreview]=useState(projects[0]);
   const dialog=useRef(null);
   const hoverTimer=useRef();
+  const lastScroll = useRef(-Infinity);
+  useEffect(()=>{
+    const markScroll=()=>{lastScroll.current=performance.now()};
+    window.addEventListener("scroll",markScroll,{passive:true});
+    return ()=>window.removeEventListener("scroll",markScroll);
+  },[]);
   function cancelHover(){ clearTimeout(hoverTimer.current) }
   useEffect(()=>()=>clearTimeout(hoverTimer.current),[]);
   function previewOnHover(event, project){
@@ -28,7 +34,11 @@ export default function Projects({onPlay}) {
     // Avoid constructing a new 3D model for every row that passes under
     // a stationary pointer during a fast scroll.
     if(event.pointerType!=="touch" && project!==preview)
-      hoverTimer.current=setTimeout(()=>setPreview(project),75);
+      hoverTimer.current=setTimeout(function settle(){
+        const remaining=120-(performance.now()-lastScroll.current);
+        if(remaining>0) hoverTimer.current=setTimeout(settle,remaining);
+        else setPreview(project);
+      },75);
   }
   const visible=projects.filter(p=>filter==="All"||p.category===filter);
   const index=projects.indexOf(preview);
