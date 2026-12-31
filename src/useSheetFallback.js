@@ -24,33 +24,4 @@ export function useSheetFallback(){
     });
     return ()=>media.revert();
   },[]);
-  useLayoutEffect(()=>{
-    if(CSS.supports("animation-timeline: view()") && CSS.supports("timeline-scope: --about-in")) return;
-    const media=gsap.matchMedia();
-    media.add("(prefers-reduced-motion: no-preference)",()=>{
-      const layers=[
-        ["about",{rotation:-2}],
-        ["experience",{xPercent:4}],
-        ["projects",{scale:.9}],
-        ["photography",{scale:1.07}],
-        ["beyond-work",{scale:.94}]
-      ];
-      for(const [id,pose] of layers){
-        const sheet=document.getElementById(id);
-        const body=sheet.querySelector(".fade-in-section");
-        gsap.set(sheet,{overflow:"hidden"});
-        gsap.set(body,{transition:"none",opacity:1,transform:"none"});
-        gsap.fromTo(body,{
-          ...pose,y:()=>-Math.min(innerHeight*.34,body.offsetHeight*.46)
-        },{
-          y:0,xPercent:0,scale:1,rotation:0,ease:"sine.out",
-          scrollTrigger:{trigger:sheet,start:"top bottom",end:"top 20%",scrub:true,invalidateOnRefresh:true}
-        });
-      }
-      const observer=new ResizeObserver(()=>ScrollTrigger.refresh());
-      observer.observe(document.getElementById("main"));
-      return ()=>observer.disconnect();
-    });
-    return ()=>media.revert();
-  },[]);
 }

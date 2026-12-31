@@ -1,5 +1,6 @@
 import {lazy,Suspense} from "react";
 import {useSheetFallback} from "./useSheetFallback";
+import PixelSeam from "./components/PixelSeam";
 import Footer from "./components/Footer";
 import { useState, useEffect, useRef } from "react";
 import NavBar from "./components/NavBar.jsx";
@@ -69,14 +70,20 @@ export default function App() {
 
       <main id="main" className="content">
         <HeroCover />
+        <PixelSeam index={0} />
         <About />
+        <PixelSeam index={1} />
         <Experience />
+        <PixelSeam index={2} />
         <Projects onPlay={play} />
+        <PixelSeam index={3} />
         <Photography />
+        <PixelSeam index={4} />
         <Interests
           onOpenOrbit={openOrbit}
           onOpenMusic={() => {window.location.hash="#music"}}
         />
+        <PixelSeam index={5} />
         <Footer />
       </main>
       <Suspense fallback={null}>
