@@ -1,19 +1,8 @@
 /* Wheel interpolation already runs on the GSAP clock. */
 html.lenis.lenis-smooth { scroll-behavior:auto }
-/* A full-width, square-cell transition between each pair of surfaces. */
-.pixel-seam {
-  display:block;
-  width:100%;
-  height:min(24vw, 54svh);
-  position:relative;
-  z-index:2;
-  pointer-events:none;
-  image-rendering:pixelated;
-}
-@media(max-width:700px){.pixel-seam{height:min(46.154vw,54svh)}}
-@media(prefers-reduced-motion:reduce){.pixel-seam{display:none}}
+.section-origin {position:relative;height:1px;margin-bottom:-1px;transform-origin:top;pointer-events:none}
+.content > :is(section,.endpaper) {z-index:auto;position:relative;isolation:isolate}
 .content {overflow-x:clip}
-.content > section {position:relative;isolation:isolate}
 .content #about,.content #projects,.playground-sheet {background:var(--navy)}
 .playground-sheet {position:relative}
 .content #beyond-work {z-index:2}
