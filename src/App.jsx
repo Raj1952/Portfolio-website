@@ -1,6 +1,5 @@
 import {lazy,Suspense} from "react";
 import {useSheetFallback} from "./useSheetFallback";
-import SectionReveal from "./components/SectionReveal";
 import Footer from "./components/Footer";
 import { useState, useEffect, useRef } from "react";
 import NavBar from "./components/NavBar.jsx";
@@ -70,15 +69,10 @@ export default function App() {
 
       <main id="main" className="content">
         <HeroCover />
-        <SectionReveal index={0} />
         <About />
-        <SectionReveal index={1} />
         <Experience />
-        <SectionReveal index={2} />
         <Projects onPlay={play} />
-        <SectionReveal photography />
         <Photography />
-        <SectionReveal index={4} />
         <Interests
           onOpenOrbit={openOrbit}
           onOpenMusic={() => {window.location.hash="#music"}}
