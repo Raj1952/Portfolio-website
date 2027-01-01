@@ -282,15 +282,7 @@
   // ---------------------------------------------------------------- Props
   async function loadProps(extraDefaults) {
     const props = Object.assign({ fontSize: 14, fps: 30, speed: 1, glow: 0.35, background: "#000000" }, extraDefaults || {});
-    try {
-      const res = await fetch("wallpaper.json", { cache: "no-store" });
-      if (res.ok) {
-        const manifest = await res.json();
-        const defs = manifest.properties || {};
-        for (const k in defs) if ("default" in defs[k]) props[k] = defs[k].default;
-        if (MOBILE) Object.assign(props, manifest.mobile);
-      }
-    } catch (_) { /* file:// oder offline – dann nur JS-Defaults */ }
+    // The portfolio sets its scene defaults in main.js.
     const p = query.get("p");
     if (p) {
       try { Object.assign(props, JSON.parse(p)); } catch (e) { console.warn("AsciiLive: ungültige Props", e); }
