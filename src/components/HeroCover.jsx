@@ -1,29 +1,29 @@
-import { useState } from "react";
-import Bloom from "./Bloom";
-
-export default function HeroCover(){
-  const [edition,setEdition]=useState(0);
-  const change=()=>setEdition(i=>(i+1)%3);
-  return <section id="top" className={"poster edition-"+edition}>
-    <div className="print">
-      <h1 aria-label="Rajvardhan Jagtap">
-        <span>Rajvardhan</span> <span>Jagtap</span>
-      </h1>
-      <button className="specimen" onClick={change} aria-label="Change flower color">
-        <svg viewBox="0 0 100 100" className="fallback" aria-hidden="true">
-          {Array.from({length:9},(_,i)=><ellipse key={i} cx="50" cy="27" rx="10" ry="21" transform={"rotate("+i*40+" 50 47)"}/>)}
-          <circle cx="50" cy="47" r="11" fill="#ffbd00"/>
-        </svg>
-        <Bloom variant={edition}/>
-      </button>
-    </div>
-    <div className="caption">
-      <p>Software engineer<br/> & photographer</p>
-      <a href="#projects"><span>Selected work</span> <b>↓</b></a>
-      <button onClick={change} className="swatches" aria-label="Next flower color">
-        <span>{["Poppy","Iris","Peony"].map((name,i)=><i key={name} className={edition===i?"chosen":""}/>)}</span>
-        <span aria-live="polite">Bloom {edition+1} / 3</span> ↻
-      </button>
-    </div>
-  </section>;
+import {useEffect,useRef} from "react"
+import "./Meadow.css"
+export default function HeroCover({suspended}){
+ const frame=useRef(null)
+ useEffect(()=>{
+  const element=frame.current
+  let visible=false
+  const sync=()=>element.contentWindow?.postMessage({
+    asciilive:"pause",paused:suspended || !visible || document.hidden
+  },location.origin)
+  const observer=new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting
+    sync()
+  })
+  observer.observe(element)
+  element.addEventListener("load",sync)
+  document.addEventListener("visibilitychange",sync)
+  return ()=>{
+    observer.disconnect()
+    element.removeEventListener("load",sync)
+    document.removeEventListener("visibilitychange",sync)
+  }
+ },[suspended])
+ return <section id="top" className="meadow">
+ <iframe title="Pusteblume" ref={frame} src="/meadow/"/>
+ <div><h1>Rajvardhan<br/>Jagtap</h1><p>Software engineer<br/><i>& photographer</i></p></div>
+ <aside><a href="#projects">Selected work ↓</a><a target="_blank" href="/meadow/credits.html" aria-label="Animation credits (opens in a new tab)" rel="noopener"><svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.4"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 5.5v1.6"/></svg><span>Animation credits</span></a></aside>
+ </section>
 }

@@ -1,0 +1,31 @@
+body:not(.scrolled) .mast:not(.expanded){background:transparent!important;color:white!important}
+body:not(.scrolled) .mast:not(.expanded) :is(nav a,.reach,.menu-trigger){color:white!important}
+body:not(.scrolled) .mast:not(.expanded) .signature{filter:invert(1)}
+#top.meadow{background:#030712;color:#fafaff;height:100svh;position:relative;display:flex;align-items:center;padding:0 4vw;isolation:isolate}
+.meadow iframe{position:absolute;inset:0;border:0;width:100%;height:100%;z-index:-1;mask-image:linear-gradient(90deg,#0006,black 57%)}
+.meadow>div{pointer-events:none}
+.meadow h1{font:400 min(9vw,18svh)/1.1 Anton,sans-serif;letter-spacing:-.035em;text-transform:uppercase;margin:0}
+.meadow p{font-size:clamp(20px,2.6vw,48px);letter-spacing:-.045em;line-height:1.03;margin:.8em 0 0}
+.meadow i{font-family:Georgia}
+.meadow aside{position:absolute;bottom:4svh;left:4%;right:4%;display:flex;justify-content:space-between;align-items:center}
+.meadow aside a{color:white}.meadow aside a:last-child{font-size:14px}
+@media(max-width:760px){#top.meadow{align-items:start;padding-top:max(90px,12svh)}.meadow h1{font-size:14vw}.meadow iframe{mask-image:linear-gradient(155deg,#0002 17%,black 43%)}}
+.mast .gate-runner{overflow:visible}
+.mast .gate-runner path:first-child{paint-order:stroke;stroke:transparent;stroke-width:1.6}
+body:not(.scrolled) .mast:not(.expanded) .dash-gate{color:#fffbed}
+body:not(.scrolled) .mast:not(.expanded) .gate-orbit text{fill:#fffbed}
+body:not(.scrolled) .mast:not(.expanded) .gate-runner path:first-child{stroke:#fffbed}
+body:not(.scrolled) .mast:not(.expanded) .gate-petals{box-shadow:0 0 17px #ffd32944}
+body:not(.scrolled) .mast:not(.expanded) .dash-gate{filter:drop-shadow(0 0 6px #ffc92042)}
+@media(prefers-reduced-motion:no-preference){
+.mast .signature,.mast .dash-gate{transition:filter .2s ease}
+.mast .gate-orbit text{transition:fill .2s ease}
+.mast .gate-runner path:first-child{transition:stroke .2s ease}
+}
+
+.meadow aside{align-items:center}
+.meadow aside a:last-child{position:relative;display:grid;place-items:center;width:44px;height:44px;margin:-12px -14px -12px 0;color:#adb6c7;text-decoration:none}
+.meadow aside a:last-child span{position:absolute;right:100%;white-space:nowrap;font-size:13px;background:#030712;padding:5px 9px;border-radius:4px;opacity:0;pointer-events:none}
+.meadow aside a:last-child:is(:hover,:focus-visible){color:white}
+.meadow aside a:last-child:is(:hover,:focus-visible) span{opacity:1}
+@media(prefers-reduced-motion:no-preference){.meadow aside a:last-child span{transition:opacity .18s ease}}

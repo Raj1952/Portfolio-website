@@ -68,7 +68,7 @@ export default function App() {
       <NavBar play={play} hidden={artActive || orbitActive || musicOpen || logActive} />
 
       <main id="main" className="content">
-        <HeroCover />
+        <HeroCover suspended={gameActive || artActive || orbitActive || musicOpen || logActive} />
         <About />
         <Experience />
         <Projects onPlay={play} />
