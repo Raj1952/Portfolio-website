@@ -38,7 +38,8 @@ const SKILL_GROUPS = [
   },
 ];
 
-const ALL_ITEMS = SKILL_GROUPS.flatMap((g) => g.items.map((name) => ({ name, group: g.label })));
+const highlights = ["Python", "LLMs & RAG", "XGBoost", "Pandas & scikit-learn", "FastAPI", "AWS Lambda & SES", "SQL", "React.js", "TypeScript"];
+const ALL_ITEMS = SKILL_GROUPS.flatMap(g => g.items.filter(name => highlights.includes(name)).map(name => ({ name, group: g.label })));
 const TABS = [{ key: "all", label: "All" }, ...SKILL_GROUPS.map(({ key, label }) => ({ key, label }))];
 
 export default function About() {
@@ -67,7 +68,7 @@ export default function About() {
           <div className="bio-copy">
             <h2 className="section-title" data-platform>About me</h2>
             <p>I’m Raj. I build <em>machine learning</em> systems and spend my evenings chasing the last light with a camera.</p>
-            <p>My work ranges from predicting product launches to building chatbots that cite their sources. After hours, I’m usually reading fiction, playing a story-driven game or finding a new album.</p>
+            <p>I like games with a good story. When I started making Slipvault, I had to decide how jumping would work. If you can land on the ceiling, which way should you jump?</p>
             <div className="sk-wrap" aria-label="Technical skills">
               <div className="sk-tabs" role="group" aria-label="Skill categories">
                 {TABS.map((t) => (

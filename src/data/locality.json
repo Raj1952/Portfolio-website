@@ -1,0 +1,122 @@
+[
+  {
+    "key": "pharmacy",
+    "label": "Pharmacy",
+    "bestModel": "RandomForest",
+    "cvMae": 17.94,
+    "cvMaeStd": 6.97,
+    "baselineMae": 22.03,
+    "beatsBaseline": true,
+    "gapLooMae": 6.3,
+    "gapBaselineMae": 7.39,
+    "gapBeatsBaseline": true
+  },
+  {
+    "key": "beauty_salon",
+    "label": "Beauty Salon",
+    "bestModel": "Ridge",
+    "cvMae": 18.6,
+    "cvMaeStd": 6.12,
+    "baselineMae": 22.53,
+    "beatsBaseline": true,
+    "gapLooMae": 4.06,
+    "gapBaselineMae": 4.67,
+    "gapBeatsBaseline": true
+  },
+  {
+    "key": "restaurant",
+    "label": "Restaurant",
+    "bestModel": "GradientBoosting",
+    "cvMae": 21.33,
+    "cvMaeStd": 8.22,
+    "baselineMae": 24.06,
+    "beatsBaseline": true,
+    "gapLooMae": 13.16,
+    "gapBaselineMae": 13.47,
+    "gapBeatsBaseline": true
+  },
+  {
+    "key": "bar",
+    "label": "Bar",
+    "bestModel": "Ridge",
+    "cvMae": 18.12,
+    "cvMaeStd": 5.3,
+    "baselineMae": 20.46,
+    "beatsBaseline": true,
+    "gapLooMae": 2.52,
+    "gapBaselineMae": 2.77,
+    "gapBeatsBaseline": true
+  },
+  {
+    "key": "store",
+    "label": "Retail Store",
+    "bestModel": "RandomForest",
+    "cvMae": 18.47,
+    "cvMaeStd": 6.24,
+    "baselineMae": 20.81,
+    "beatsBaseline": true,
+    "gapLooMae": 16.84,
+    "gapBaselineMae": 17.35,
+    "gapBeatsBaseline": true
+  },
+  {
+    "key": "lodging",
+    "label": "Lodging",
+    "bestModel": "Ridge",
+    "cvMae": 18.98,
+    "cvMaeStd": 6.72,
+    "baselineMae": 21.2,
+    "beatsBaseline": true,
+    "gapLooMae": 3.49,
+    "gapBaselineMae": 3.47,
+    "gapBeatsBaseline": false
+  },
+  {
+    "key": "cafe",
+    "label": "Café",
+    "bestModel": "RandomForest",
+    "cvMae": 19.87,
+    "cvMaeStd": 5.43,
+    "baselineMae": 20.33,
+    "beatsBaseline": true,
+    "gapLooMae": 6.3,
+    "gapBaselineMae": 6.03,
+    "gapBeatsBaseline": false
+  },
+  {
+    "key": "school",
+    "label": "School",
+    "bestModel": "RandomForest",
+    "cvMae": 20.44,
+    "cvMaeStd": 6.85,
+    "baselineMae": 21.7,
+    "beatsBaseline": true,
+    "gapLooMae": 2.47,
+    "gapBaselineMae": 2.72,
+    "gapBeatsBaseline": true
+  },
+  {
+    "key": "night_club",
+    "label": "Night Club",
+    "bestModel": "RandomForest",
+    "cvMae": 24.16,
+    "cvMaeStd": 10.31,
+    "baselineMae": 26.15,
+    "beatsBaseline": true,
+    "gapLooMae": 1.18,
+    "gapBaselineMae": 1.21,
+    "gapBeatsBaseline": true
+  },
+  {
+    "key": "gym",
+    "label": "Gym",
+    "bestModel": "RandomForest",
+    "cvMae": 18.82,
+    "cvMaeStd": 6.54,
+    "baselineMae": 17.47,
+    "beatsBaseline": false,
+    "gapLooMae": 3.15,
+    "gapBaselineMae": 2.93,
+    "gapBeatsBaseline": false
+  }
+]

@@ -67,11 +67,11 @@ dialog.listening{background:#f6f4ed;color:var(--ink);padding:0}
 .music-item a:first-child span{margin-right:auto}
 .music-item a:first-child img{border-radius:50%}
 .music-item>a:last-child:not(:first-child){white-space:nowrap}
-dialog.orb-fullscreen{background:#18161e;color:#fff;padding:3vh 4vw;cursor:auto}
+dialog.orb-fullscreen{background:#19181d;color:#fff;padding:3vh 4vw;cursor:auto}
 .orb-fullscreen .orb-stage-free{cursor:grab;touch-action:none}
 .orb-stage-free:active{cursor:grabbing}
 .orb-fullscreen .orb-fs-top{border-bottom:1px solid #ffffff38;padding-bottom:18px}
-.orb-fullscreen .orb-filter,.orb-fullscreen .orb-spin-btn,.orb-fullscreen .orb-back-btn,.orb-fullscreen .orb-dock-arrows button{background:none;border:1px solid #ffffff42;color:white;font:500 14px var(--font-arch);border-radius:50px;min-height:40px}
+.orb-fullscreen .orb-filter,.orb-fullscreen .orb-spin-btn,.orb-fullscreen .orb-back-btn,.orb-fullscreen .orb-dock-arrows button{background:none;border:1px solid #ffffff75;color:white;font:500 14px var(--font-arch);border-radius:50px;min-height:40px}
 .orb-fullscreen .orb-filter.is-on,.orb-fullscreen .orb-read-btn{background:var(--paper);color:#18161e;border-color:var(--paper)}
 .orb-fullscreen .orb-filter:hover,.orb-fullscreen .orb-back-btn:hover,.orb-fullscreen .orb-dock-arrows button:hover{border-color:var(--paper)}
 .orb-fullscreen .orb-fs-bottom{border-top:1px solid #ffffff38;padding-top:20px;max-width:none;align-items:center}

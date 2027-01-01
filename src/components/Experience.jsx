@@ -8,7 +8,9 @@ export default function Experience() {
       <div className="chronology">
       {experience.map((job,i)=>
         <details key={job.company} className="role" open={i===0}>
-          <summary><span>{job.range}</span><strong>{job.company}</strong><em>{job.title}</em></summary>
+          <summary><span>{job.range}</span><strong>{job.company}</strong><em>{job.title}</em>
+            {job.summary && <small>{job.summary}</small>}
+          </summary>
           <ul>{job.bullets.map(b=><li key={b}>{b}</li>)}</ul>
         </details>
       )}

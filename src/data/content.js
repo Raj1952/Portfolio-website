@@ -32,127 +32,22 @@ export const experience = [
     title: "AI Intern",
     range: "2025 - 2026",
     bullets: [
-      "Built and evaluated machine learning models for live product features with the core team. Handled data preparation through deployment.",
-      "Developed Retrieval-Augmented Generation (RAG) pipelines that ground chatbot answers in citable sources.",
-      "Helped design and ship a production chatbot. Wrote prompts and integrated the backend.",
+      "Built the retrieval pipeline and wrote prompts for a chatbot that cites its sources. I connected it to the backend and helped ship it.",
+      "Prepared training data and helped evaluate and deploy models for live product features.",
     ],
   },
   {
     company: "Edufyi Tech Solutions",
     title: "Cloud Computing Intern",
+    summary: "Built a client email service with AWS Lambda and SES.",
     range: "2024 - 2025",
     bullets: [
-      "Designed and built a serverless email notification system for a client using AWS Lambda and SES.",
-      "Completed hands-on training across AWS services, including S3, IAM, and CloudWatch.",
-      "Worked with event-driven architectures using triggers, queues, and pay-per-use cost design.",
+      "Built a notification service that triggers an AWS Lambda function to send client emails through Amazon SES.",
+      "Worked with event queues and triggers, and trained on S3, IAM and CloudWatch.",
     ],
   },
 ];
 
-export const projects = [
-  {
-    id: "hybrid-ai",
-    name: "Hybrid AI Product Success Predictor",
-    category: "ML & AI",
-    featured: true,
-    description:
-      "An ML system that forecasts whether a new product will succeed in the market before launch. LLMs read thousands of real reviews, XGBoost learns what drives success in each category, and SHAP explains every prediction.",
-    steps: [
-      "Read reviews with LLMs",
-      "Score category drivers in XGBoost",
-      "Explain each output with SHAP",
-    ],
-    tech: ["Python", "XGBoost", "LLMs", "SHAP", "Streamlit"],
-    github: "https://github.com/Raj1952",
-  },
-  {
-    id: "tempo",
-    name: "Tempo",
-    category: "ML & AI",
-    featured: true,
-    description:
-      "A live World Cup 2026 prediction engine. Match data streams in, team ratings update, and each team's path to the final recalculates after every game.",
-    steps: [
-      "Ingest live match feed",
-      "Update team ratings",
-      "Recalculate bracket paths",
-    ],
-    tech: ["Python", "Machine Learning", "Live Data"],
-    github: "https://github.com/Raj1952/WorldCup26",
-    website: "https://tempo-worldcup26.streamlit.app/",
-  },
-  {
-    id: "cattle",
-    name: "Cattle Breed & Health Predictor",
-    category: "Computer vision",
-    description:
-      "A computer vision system that predicts a cow's breed, health, age, and condition from a photo, then estimates a market price.",
-    steps: [
-      "Capture input photo",
-      "Predict breed, health, and age",
-      "Estimate market price",
-    ],
-    tech: ["Computer Vision", "Machine Learning", "Python"],
-    github: "https://github.com/Raj1952",
-  },
-  {
-    id: "loan",
-    name: "Loan Rejection Simulation",
-    category: "ML & AI",
-    description:
-      "A banking simulation that shows users why a loan application gets rejected and which factors drive that decision.",
-    steps: [
-      "Submit applicant profile",
-      "Run decision model",
-      "Display rejection drivers",
-    ],
-    tech: ["Machine Learning", "Explainable AI", "Fintech"],
-    github: "https://github.com/Raj1952/Modern-Loan-Prediction",
-    website: "https://modernloanprediction.streamlit.app/",
-  },
-  {
-    id: "footfall",
-    name: "Business Footfall Detection",
-    category: "ML & AI",
-    description:
-      "A data science project that maps which businesses fit each region of Mumbai, with expected footfall and peak market hours.",
-    steps: [
-      "Segment Mumbai regions",
-      "Model expected footfall",
-      "Identify peak market hours",
-    ],
-    tech: ["Data Science", "ML Modeling", "Geo Analytics"],
-    github: "https://github.com/Raj1952/Locality",
-    website: "https://locality-intelligence-mumbai.streamlit.app/",
-  },
-  {
-    id: "ollama",
-    name: "FastAPI x Ollama Engine",
-    category: "Systems",
-    description:
-      "A personal LLM engine built with FastAPI and Ollama. I use it to break down complex coding concepts while studying.",
-    steps: [
-      "Send study prompt",
-      "Route request via FastAPI",
-      "Generate response with Ollama",
-    ],
-    tech: ["FastAPI", "Ollama", "Python"],
-    github: "https://github.com/Raj1952/rag-fastapi-ollama",
-    writeup: "https://learn.nextwork.org/thoughtful_turquoise_shy_bee/docs/ai-devops-api",
-  },
-  {
-    id: "slipvault",
-    name: "Slipvault",
-    category: "Games",
-    description: "I built a zero-gravity platformer where every dash ends at a wall. Once you learn to turn midair, a hallway you’ve crossed a dozen times can become a shortcut. You can play the full game right here in my portfolio.",
-    steps: ["Explore 24 rooms", "Escape three guardians", "Restore the clock"],
-    tech: ["TypeScript", "Canvas", "Web Audio"],
-    github: "https://github.com/Raj1952/slipvault",
-  },
-];
-
-// Drop image files into public/media/Pictures/ and list them here.
-// Example: { src: "/media/Pictures/main1.jpg" }
 export const photos = [
   { src: "/media/Pictures/main1.jpg" },
   { src: "/media/Pictures/main2.jpg" },

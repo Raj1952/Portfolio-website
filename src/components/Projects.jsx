@@ -1,135 +1,121 @@
-import { lazy, Suspense, useEffect, useState, useRef } from "react";
-import FadeInSection from "./FadeInSection.jsx";
-const Study = lazy(()=>import("./Study"));
-import { projects } from "../data/content.js";
+import {lazy,Suspense,useState,useSyncExternalStore} from "react"
+import FadeInSection from "./FadeInSection"
+import homeShot from "./site-top.jpg"
+import beyondShot from "./site-beyond-work.jpg"
+import parent from "./care0.webp"
+import family from "./care1.webp"
+import metrics from "../data/locality.json"
+import "./CoreWork.css"
 
-const FILTERS = ["All", "ML & AI", "Computer vision", "Systems", "Games"];
-
-function ProjectLinks({project,onPlay}) {
- const {name,website,writeup,github}=project;
- const links=[[website,"Live site"],[writeup,"Write-up"],[github,github==="https://github.com/Raj1952"?"GitHub profile":"GitHub"]];
- return <div className="project-links">
-   {project.id==="slipvault" && <button type="button" className="play-project" onClick={onPlay}>Play Slipvault <span aria-hidden="true">→</span></button>}
-   {links.map(([url,label])=>url &&
-   <a key={label} href={url} target="_blank" rel="noopener noreferrer"
-      aria-label={name+" — "+label+" (opens in new tab)"}>{label} ↗</a>)}</div>;
+const Study=lazy(()=>import("./Study"))
+const git="https://github.com/Raj1952/"
+const work=[
+  ["CareCircle","Prototype","A daily check-in for parents and their families. GitHub prototype · not store-released",[
+    ["iOS GitHub",git+"CareCircle-iOS"],["Android GitHub",git+"CareCircle-Android"]]],
+  ["Locality","Streamlit","How many cafés would you expect in a Mumbai neighbourhood?",[
+    ["GitHub",git+"Locality"],["Streamlit (may sleep)","https://locality-intelligence-mumbai.streamlit.app/"]]],
+  ["Tempo","Streamlit","My 2026 World Cup model estimates the odds of a win, a loss or a draw.",[
+    ["GitHub",git+"WorldCup26"],["Streamlit (may sleep)","https://tempo-worldcup26.streamlit.app/"]]],
+  ["Slipvault","Shipped","Dash from wall to wall through 24 chambers in zero gravity.",[
+    ["GitHub",git+"slipvault"],["Live","/slipvault"]]],
+  ["Portfolio Website","Shipped","I hid a game in the yellow flower. Click it to play.",[
+    ["GitHub",git+"Portfolio-website"],["Live","https://rajvardhanjagtap.com/"]]]
+]
+const stories = {
+  CareCircle: [
+    "When should a missed check-in worry someone?",
+    "A parent who’s late checking in might just be out for a walk. I built in a 90-minute grace period before alerting the family.",
+    "I split the app into two views. Parents get a simple check-in. Family members can see the status without asking for another update. I built the prototype in SwiftUI and Kotlin, with Firebase handling the shared data."
+  ],
+  Locality: [
+    "Would the estimates hold up across town?",
+    "I used OpenStreetMap data from 137 Mumbai neighbourhoods. Nearby streets can look a lot alike, so I held out whole geographic groups when testing the models.",
+    "For nine of ten business types, the model beat a simple average. Gyms were the exception. The model missed by 18.82 gyms on average, compared with 17.47 for the baseline. I’d use the simpler estimate there."
+  ],
+  Slipvault: [
+    "What counts as a floor in zero gravity?",
+    "In Slipvault, the wall you reach becomes your footing. That turns a dash into two decisions. Where will I land, and where can I go from there?",
+    "I run the simulation at 120 steps per second, separately from drawing the frames. That keeps the timing of a dash consistent across displays. Try landing on the ceiling in the first chamber."
+  ]
 }
 
-export default function Projects({onPlay}) {
-  const [filter,setFilter]=useState("All");
-  const [selected,setSelected]=useState(null);
-  const [preview,setPreview]=useState(projects[0]);
-  const dialog=useRef(null);
-  const hoverTimer=useRef();
-  const lastScroll = useRef(-Infinity);
-  useEffect(()=>{
-    const markScroll=()=>{lastScroll.current=performance.now()};
-    window.addEventListener("scroll",markScroll,{passive:true});
-    return ()=>window.removeEventListener("scroll",markScroll);
-  },[]);
-  function cancelHover(){ clearTimeout(hoverTimer.current) }
-  useEffect(()=>()=>clearTimeout(hoverTimer.current),[]);
-  function previewOnHover(event, project){
-    cancelHover();
-    // Avoid constructing a new 3D model for every row that passes under
-    // a stationary pointer during a fast scroll.
-    if(event.pointerType!=="touch" && project!==preview)
-      hoverTimer.current=setTimeout(function settle(){
-        const remaining=120-(performance.now()-lastScroll.current);
-        if(remaining>0) hoverTimer.current=setTimeout(settle,remaining);
-        else setPreview(project);
-      },75);
-  }
-  const visible=projects.filter(p=>filter==="All"||p.category===filter);
-  const index=projects.indexOf(preview);
-  function stepPreview(direction){
-    const i=visible.indexOf(preview);
-    setPreview(visible[(i+direction+visible.length)%visible.length]);
-  }
-  useEffect(()=>{
-    if(selected) dialog.current?.showModal();
-  },[selected]);
+function Links({items}){
+  return <div className="work-links">{items.map(([label,url])=>
+    <a key={url} href={url} target="_blank" rel="noopener noreferrer"
+      data-cursor={label.includes("GitHub")?"Open code":label.includes("sleep")?"May sleep":"View website"}>
+      {label} ↗
+    </a>)}</div>
+}
+const sample = [...metrics.slice(0,5), metrics.find(m=>m.key==="gym")]
+const scale = Math.ceil(Math.max(...sample.flatMap(m=>[m.cvMae,m.baselineMae]))/5)*5
+function SitePreview(){
+ const [beyond,setBeyond]=useState(false)
+ return <div className="site-preview">
+   <img src={beyond?beyondShot:homeShot} alt={beyond?"Story Archive and Music on the portfolio":"Portfolio homepage with ASCII dandelions"}/>
+   <button type="button" onClick={()=>setBeyond(!beyond)}>{beyond?"← Show homepage":"Show Beyond Work →"}</button>
+ </div>
+}
 
-  return (<section id="projects">
-    <FadeInSection>
-      <div className="work-head">
-        <h2 className="section-title" data-platform>Selected work</h2>
-      </div>
-      <div className="work-index">
-        <div className="study-stage">
-        <button className="study" onClick={()=>setSelected(preview)} aria-label={"Open "+preview.name}>
-          <Suspense fallback={null}><Study index={index}/></Suspense>
-          <span className="study-label">0{index+1} / {preview.category}</span>
-          <span className="study-stack">{["Reviews → Launch forecast","Match results → Final bracket","Image → Breed & health","Debt vs. income → Decision","Peak hours → Local demand","Prompt → API → Response","Dash → Turn → Collect"][index]}</span>
-        </button>
-        {visible.length>1 && <div className="study-nav">
-          <button aria-label="Previous project animation" onClick={()=>stepPreview(-1)}>←</button>
-          <strong aria-live="polite">{preview.name}</strong>
-          <button aria-label="Next project animation" onClick={()=>stepPreview(1)}>→</button>
-        </div>}
-        </div>
-        <div className="directory">
-          <div className="cs-filters" role="group" aria-label="Filter projects">
-            {FILTERS.map(f=><button key={f} type="button" aria-pressed={filter===f}
-              className={"cs-filter"+(filter===f?" is-on":"")}
-              onClick={()=>{setFilter(f);setPreview(projects.find(p=>f==="All"||p.category===f))}}>{f}</button>)}
-          </div>
-          {visible.map(p=><div className="project-entry" key={p.id}><button className="project-line" data-platform
-            data-current={p===preview} onPointerEnter={event=>previewOnHover(event,p)}
-            onPointerLeave={cancelHover} onPointerCancel={cancelHover}
-            onFocus={()=>{cancelHover();setPreview(p)}}
-            onClick={()=>setSelected(p)}>
-            <small>0{projects.indexOf(p)+1}</small><span>{p.name}</span><b>↗</b>
-          </button>
-          </div>)}
-        </div>
-      </div>
-    </FadeInSection>
+function MatchPreview(){
+ return <div className="forecast">
+   <header>Tempo <small>World Cup / 2026</small></header>
+   <svg viewBox="0 0 320 88" aria-hidden="true" fill="none" stroke="currentColor">
+    <path d="M1 1H319V87H1Z M160 1V87 M1 18H45V70H1 M319 18H275V70H319 M1 32H16V56H1 M319 32H304V56H319"/>
+    <circle cx="160" cy="44" r="27"/><circle cx="160" cy="44" r="3" fill="currentColor"/>
+   </svg>
+   <div className="result-strip">{[54,26,20].map((v,i)=><span key={v} style={{flex:v}}>{v}%<small>{["Home","Draw","Away"][i]}</small></span>)}</div>
+   <footer>Illustrative match probabilities</footer>
+ </div>
+}
 
-    {selected && (
-      <dialog ref={dialog} className="case-dialog" aria-label={selected.name}
-        onClose={()=>setSelected(null)} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
-          <div className="cs-modal" onClick={(e) => e.stopPropagation()}>
-            <div className="cs-modal-body">
-              <div className="cs-modal-top">
-                <div>
-                  <div className="cs-category">{selected.category}</div>
-                  <h3 className="cs-modal-title">{selected.name}</h3>
-                </div>
-                <button
-                  type="button"
-                  className="cs-modal-close"
-                  onClick={() => dialog.current.close()}
-                  aria-label="Close case study"
-                >
-                  Close
-                </button>
-              </div>
-
-              <p className="cs-modal-desc">{selected.description}</p>
-
-              {selected.steps?.length > 0 && (
-                <div className="cs-steps">
-                  {selected.steps.map((step, i) => (
-                    <div key={step} className="cs-step">
-                      <span className="cs-step-num">{String(i + 1).padStart(2, "0")}</span>
-                      <span>{step}</span>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              <div className="cs-modal-foot">
-                <span className="cs-tech">{selected.tech.join(" / ")}</span>
-                <ProjectLinks project={selected} onPlay={event=>{
-                  onPlay(event);
-                  dialog.current.close();
-                }}/>
-              </div>
-            </div>
-          </div>
-        </dialog>
-      )}
-    </section>
-  );
+function Plate({index}){
+  if(index===0)return <div className="phones"><img src={parent} alt="CareCircle parent check-in"/><img src={family} alt="CareCircle family dashboard"/></div>
+  if(index===1)return <div className="metrics"><strong>Mumbai</strong><p>Mean absolute error · lower is better</p>
+    <p className="chart-key">━ Model &nbsp; │ Baseline</p>
+    {sample.map(m=><div key={m.key} className={m.cvMae>m.baselineMae?"weak":""}>
+      {m.label}{m.cvMae>m.baselineMae?" · weak signal":""}<b>{m.cvMae.toFixed(2)} vs {m.baselineMae.toFixed(2)}</b>
+      <span className="error-track" aria-hidden="true" style={{"--baseline":m.baselineMae/scale*100+"%"}}>
+        <span style={{width:m.cvMae/scale*100+"%"}}/>
+      </span>
+    </div>)}</div>
+  if(index===2)return <MatchPreview/>
+  if(index===3)return <Suspense fallback="Slipvault"><Study index={6}/></Suspense>
+  return <SitePreview/>
+}
+const compact=matchMedia("(max-width:800px)")
+function subscribe(listener){
+ compact.addEventListener("change",listener)
+ return ()=>compact.removeEventListener("change",listener)
+}
+export default function Projects({onPlay}){
+ const mobile=useSyncExternalStore(subscribe,()=>compact.matches)
+ const [active,setActive]=useState(0)
+ return <section id="projects" className="core-work">
+  <FadeInSection>
+   <div className="work-head"><h2 className="section-title" data-platform>Selected work</h2></div>
+   <div className="core-index">
+    <figure className={'core-plate plate-'+active} id="work-preview">
+     {!mobile&&<Plate index={active}/>}<figcaption>0{active+1} / {work[active][0]}</figcaption>
+    </figure>
+    <div>{work.map(([name,status,note,links],i)=>
+     <article key={name} onPointerEnter={e=>{if(!mobile && e.pointerType==='mouse')setActive(i)}} onFocus={e=>{if(!mobile)setActive(i)}} className={active===i?"chosen":""}>
+      <button type="button" className="choose-work" aria-controls={mobile?undefined:"work-preview"} aria-pressed={active===i}
+       onClick={e=>{setActive(i); if(mobile){const button=e.currentTarget;requestAnimationFrame(()=>button.scrollIntoView({block:"start",behavior:"instant"}))}}}>
+        <strong>{name}</strong> <span>/ {status} 2026</span>
+        {mobile&&<small>{active===i?"Preview open":"View preview ↓"}</small>}
+      </button>
+      <p>{note}</p>
+      {mobile&&active===i&&<div className={'inline-plate plate-'+i}><Plate index={i}/></div>}
+      <div className="work-actions"><Links items={links}/>{i===3&&<button onClick={onPlay} data-cursor="Play">Play here ↓</button>}</div>
+      {stories[name] && <details className="work-story">
+        <summary data-cursor="Read">{stories[name][0]}</summary>
+        {stories[name].slice(1).map(text=><p key={text}>{text}</p>)}
+      </details>}
+     </article>)}
+     <div className="also"><small>Also built</small><strong>FastAPI × Ollama</strong>
+      <Links items={[["GitHub",git+"rag-fastapi-ollama"],["Write-up","https://learn.nextwork.org/thoughtful_turquoise_shy_bee/docs/ai-devops-api"]]}/></div>
+    </div>
+   </div>
+  </FadeInSection>
+ </section>
 }

@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import * as T from "three";
 
 import {buildStudy} from "./studyModels";
-import {projects} from "../data/content";
+
 
 export default function Study({ index }) {
   const surface = useRef(null);
@@ -30,7 +30,7 @@ export default function Study({ index }) {
       previous=time;
       if(current!==active.current){
         current=active.current;
-        if(!shapes.has(current))shapes.set(current,buildStudy(projects[current].id));
+        if(!shapes.has(current))shapes.set(current,buildStudy("slipvault"));
         object.clear();
         object.add(shapes.get(current));
         elapsed=0;

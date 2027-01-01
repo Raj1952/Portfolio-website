@@ -47,8 +47,8 @@ export default function SlipvaultGate({onClick}){
   },[]);
   return <button ref={gate} className="dash-gate" aria-label="Play Slipvault" onClick={onClick}>
     <span aria-hidden="true" className="gate-track"><svg className="gate-orbit" viewBox="0 0 100 100">
-      <defs><path id="slip-path" d="M50 11a39 39 0 1 1 0 78a39 39 0 1 1 0-78"/></defs>
-      <text><textPath href="#slip-path" textLength="245" lengthAdjust="spacing">PLAY SLIPVAULT • PLAY SLIPVAULT • </textPath></text>
+      <defs><path id="slip-path" d="M50 12a38 38 0 1 1 0 76a38 38 0 1 1 0-76"/></defs>
+      <text><textPath href="#slip-path" textLength="238" lengthAdjust="spacing">PLAY SLIPVAULT • PLAY SLIPVAULT • </textPath></text>
     </svg></span>
     <svg aria-hidden="true" className="gate-runner" viewBox="0 0 16 17" shapeRendering="crispEdges">
       <path fill="#19171b" d="M3 0h2v3h7V0h2v12h-2v3h2v2h-4v-4H7v4H3v-2h2v-3H3z"/>

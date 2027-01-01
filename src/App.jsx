@@ -4,6 +4,7 @@ import Footer from "./components/Footer";
 import { useState, useEffect, useRef } from "react";
 import NavBar from "./components/NavBar.jsx";
 
+import {ContextualCursor} from "./components/ContextualCursor";
 import HeroCover from "./components/HeroCover.jsx";
 import About from "./components/About.jsx";
 import Experience from "./components/Experience.jsx";
@@ -65,13 +66,14 @@ export default function App() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
+      <ContextualCursor />
       <NavBar play={play} hidden={artActive || orbitActive || musicOpen || logActive} />
 
       <main id="main" className="content">
         <HeroCover suspended={gameActive || artActive || orbitActive || musicOpen || logActive} />
+        <Projects onPlay={play} />
         <About />
         <Experience />
-        <Projects onPlay={play} />
         <Photography />
         <Interests
           onOpenOrbit={openOrbit}

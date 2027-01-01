@@ -27,7 +27,7 @@
 .bio-copy .sk-name{font:500 15px/1.65 var(--font-arch);color:var(--ink)}
 .bio-copy .sk-name:before{content:"✳";color:var(--poppy);margin-right:5px}
 .content .playground{padding:0 0 7vw 41.2vw}
-#experience{background:#ecf58e}
+#experience{background:#f4f3ec}
 #experience>.fade-in-section{display:grid;grid-template-columns:38% 1fr;gap:5%}
 #experience .section-title{font-size:6.6vw;align-self:start}
 .chronology{border-bottom:1px solid}
@@ -88,7 +88,7 @@ body:has(.case-dialog[open]){overflow:hidden}
 .film-controls span{font:14px var(--font-mono);min-width:260px;text-align:center}
 .viewer button{border-color:#fff8}
 
-#beyond-work{background:#f9d2bc}
+#beyond-work{background:#19181d}
 #beyond-work .bw-head{justify-content:center;text-align:center;margin:0 0 clamp(20px,4svh,52px)}
 #beyond-work .bw-head .section-title{width:auto}
 #beyond-work .bw-portal-grid{gap:0}

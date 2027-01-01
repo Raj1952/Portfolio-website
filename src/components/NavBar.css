@@ -1,7 +1,7 @@
 /* A single measurement for the settled header and every in-page destination. */
-:root { --mast-height: 74px; }
+:root { --mast-height: 72px; }
 @media (max-width: 800px) {
-  :root { --mast-height: 72px; }
+  :root { --mast-height: 68px; }
 }
 
 body.scrolled .mast, body .mast.expanded {
@@ -10,6 +10,28 @@ body.scrolled .mast, body .mast.expanded {
   backdrop-filter: none;
 }
 
-.content > section:not(#top) {
-  scroll-margin-top: var(--mast-height);
+body .mast:not(.expanded){height:var(--mast-height)}
+@media(min-width:801px){body .mast .gate-track{width:144%;height:144%}}
+.mast[data-tone]{--surface:#f4f3ec;--text:#19181d;--active:#b43112}
+.mast[data-tone]:not([data-tone=paper]){--text:#fffbed;--active:#ff906b}
+.mast[data-tone=night]{--surface:#030712}
+.mast[data-tone=charcoal]{--surface:#19181d}
+.mast[data-tone=outro]{--surface:#c4321d;--active:#fffbed}
+body .mast[data-tone],body .mast[data-tone].expanded nav{
+ background:var(--surface);color:var(--text);border-color:transparent
 }
+body .mast[data-tone] :is(nav a,.reach,.menu-trigger){color:var(--text)}
+body .mast[data-tone] nav a:is([aria-current],:hover),body .mast[data-tone] nav a:before{color:var(--active)}
+.mast[data-tone]:not([data-tone=paper]) .signature{filter:invert(1)}
+.mast[data-tone] .gate-orbit text{fill:var(--text)}
+.mast[data-tone]:not([data-tone=paper]) .gate-runner path:first-child{stroke:#fffbed}
+@media(prefers-reduced-motion:no-preference){
+ body .mast[data-tone]{transition:background-color .32s ease,color .32s ease}
+}
+
+/* Extend only the paint through the anchor clearance. */
+.mast:is([data-tone=paper],[data-tone=charcoal])::after{
+ content:"";position:absolute;top:100%;inset-inline:0;
+ height:calc(85px - var(--mast-height));background-color:inherit;pointer-events:none
+}
+.mast[data-tone]:not([data-tone=paper]) .reach span{background:#fffbed;color:#19181d}

@@ -4,17 +4,18 @@ import { useEffect, useState } from "react";
 
 import { links } from "../data/content";
 
-const chapters = [["about","About"],["experience","Experience"],["projects","Projects"],["photography","Photography"],["beyond-work","Beyond"]];
+const chapters = [["projects","Projects"],["about","About"],["experience","Experience"],["photography","Photography"],["beyond-work","Beyond"]];
 
 export default function NavBar({ hidden,play }) {
   const [open,setOpen] = useState(false);
   const [active,setActive] = useState("");
   useEffect(() => {
     const sections = chapters.map(([id]) => document.getElementById(id)).filter(Boolean);
+    const footer = document.querySelector(".endpaper");
     let current, pastCover, scrolled;
     function update() {
-      const threshold = innerHeight * .42;
-      const next = sections.findLast(section => section.getBoundingClientRect().top < threshold)?.id || "";
+      const threshold = Math.min(140, innerHeight * .18);
+      const next = footer?.getBoundingClientRect().top < threshold ? "contact" : sections.findLast(section => section.getBoundingClientRect().top < threshold)?.id || "";
       if (next !== current) setActive(current = next);
       if (pastCover !== (scrollY > innerHeight * .65)) {
         pastCover = scrollY > innerHeight * .65;
@@ -37,7 +38,9 @@ export default function NavBar({ hidden,play }) {
     };
   },[]);
   if(hidden) return null;
-  return <header className={"mast"+(open?" expanded":"")}>
+  const tone = !active ? "night" : active === "contact" ? "outro" :
+    ["photography","beyond-work"].includes(active) ? "charcoal" : "paper";
+  return <header data-tone={tone} className={"mast"+(open?" expanded":"")}>
     <div className="flower-pair">
     <a className="signature" href="#top" aria-label="Rajvardhan Jagtap home" onClick={()=>setOpen(false)}>
       <img src="/rj.svg" alt="" width="48" height="48"/>

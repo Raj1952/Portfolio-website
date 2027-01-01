@@ -1,8 +1,8 @@
-body:not(.scrolled) .mast:not(.expanded){background:transparent!important;color:white!important}
-body:not(.scrolled) .mast:not(.expanded) :is(nav a,.reach,.menu-trigger){color:white!important}
-body:not(.scrolled) .mast:not(.expanded) .signature{filter:invert(1)}
 #top.meadow{background:#030712;color:#fafaff;height:100svh;position:relative;display:flex;align-items:center;padding:0 4vw;isolation:isolate}
 .meadow iframe{position:absolute;inset:0;border:0;width:100%;height:100%;z-index:-1;mask-image:linear-gradient(90deg,#0006,black 57%)}
+.meadow small{display:block;margin-top:1em;max-width:min(36ch,85vw);font-size:clamp(16px,1.25vw,21px);line-height:1.4;text-wrap:balance;text-shadow:0 1px 5px #030712}
+@media(max-height:660px){.meadow h1{font-size:min(12vw,12svh)!important}.meadow p{font-size:20px}.meadow small{margin-top:6px}}
+@media(max-height:480px){.meadow small{display:none}#top.meadow>div{position:absolute;top:74px}.meadow h1{font-size:10svh!important}}
 .meadow>div{pointer-events:none}
 .meadow h1{font:400 min(9vw,18svh)/1.1 Anton,sans-serif;letter-spacing:-.035em;text-transform:uppercase;margin:0}
 .meadow p{font-size:clamp(20px,2.6vw,48px);letter-spacing:-.045em;line-height:1.03;margin:.8em 0 0}
@@ -12,9 +12,6 @@ body:not(.scrolled) .mast:not(.expanded) .signature{filter:invert(1)}
 @media(max-width:760px){#top.meadow{align-items:start;padding-top:max(90px,12svh)}.meadow h1{font-size:14vw}.meadow iframe{mask-image:linear-gradient(155deg,#0002 17%,black 43%)}}
 .mast .gate-runner{overflow:visible}
 .mast .gate-runner path:first-child{paint-order:stroke;stroke:transparent;stroke-width:1.6}
-body:not(.scrolled) .mast:not(.expanded) .dash-gate{color:#fffbed}
-body:not(.scrolled) .mast:not(.expanded) .gate-orbit text{fill:#fffbed}
-body:not(.scrolled) .mast:not(.expanded) .gate-runner path:first-child{stroke:#fffbed}
 body:not(.scrolled) .mast:not(.expanded) .gate-petals{box-shadow:0 0 17px #ffd32944}
 body:not(.scrolled) .mast:not(.expanded) .dash-gate{filter:drop-shadow(0 0 6px #ffc92042)}
 @media(prefers-reduced-motion:no-preference){
@@ -23,9 +20,52 @@ body:not(.scrolled) .mast:not(.expanded) .dash-gate{filter:drop-shadow(0 0 6px #
 .mast .gate-runner path:first-child{transition:stroke .2s ease}
 }
 
-.meadow aside{align-items:center}
+
+.meadow aside a:first-child{display:inline-flex;align-items:center;gap:18px;min-height:48px;padding:0 22px;border-radius:99px;background:#fffaf0;color:#14131a;font-size:17px;font-weight:600;text-decoration:none}
+.meadow aside a:first-child:hover{background:#ffdb24}
+.meadow aside span{font-size:23px}
+body .mast :is(nav a,.signature,.reach,.menu-trigger){min-height:44px;align-items:center}
+body .mast nav a{display:inline-flex;padding-inline:5px}
+body .mast .gate-orbit text{font-size:11.5px}
+.mast .dash-gate:before{content:"";position:absolute;inset:50% auto auto 50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+.sketch-pointer{--font-hand:"Just Me Again Down Here",cursive;position:fixed;inset:0 auto auto 0;pointer-events:none;user-select:none;display:flex;align-items:center;gap:4px;z-index:9999;white-space:nowrap}
+.sketch-pointer svg{display:block}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+html.has-hand-cursor:not(:has(dialog[open])) body,html.has-hand-cursor:not(:has(dialog[open])) body *{cursor:none!important}
+.cursor-spin{animation:sketched-spin 4s linear infinite;transform-origin:center}
+}
+@keyframes sketched-spin{to{transform:rotate(360deg)}}
+body:has(dialog[open]) .sketch-pointer{display:none}
+@media(max-width:800px){.mast .signature:after{content:"";position:absolute;inset:0} .mast .signature{position:relative}}
+
+@media(max-width:700px){
+ body .flower-pair .dash-gate{--size:44px}
+ body .gate-petals{width:36px;height:36px}
+ body .gate-track{width:136%;height:136%}
+}
+
+@media(min-width:801px){
+ body .mast nav a span,body .mast nav a:before{height:44px;display:flex;align-items:center}
+ body .mast nav a:before{left:5px}
+}
+@media(max-width:800px){
+ body .mast nav a:before{display:none}
+ body .mast nav a:hover span{transform:none}
+}
+
+@media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.sketch-pointer{display:none}}
+:is(.core-index,.meadow,.mast) :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+@media(max-width:760px){
+ .meadow small{max-width:min(29ch,85vw)}
+ .meadow>div{position:relative;isolation:isolate}
+}
+
+body:not(.scrolled) .mast[data-tone="night"]:not(.expanded){background:transparent}
+
 .meadow aside a:last-child{position:relative;display:grid;place-items:center;width:44px;height:44px;margin:-12px -14px -12px 0;color:#adb6c7;text-decoration:none}
 .meadow aside a:last-child span{position:absolute;right:100%;white-space:nowrap;font-size:13px;background:#030712;padding:5px 9px;border-radius:4px;opacity:0;pointer-events:none}
 .meadow aside a:last-child:is(:hover,:focus-visible){color:white}
 .meadow aside a:last-child:is(:hover,:focus-visible) span{opacity:1}
 @media(prefers-reduced-motion:no-preference){.meadow aside a:last-child span{transition:opacity .18s ease}}
+body:has(.meadow iframe:hover) .sketch-pointer{visibility:hidden}

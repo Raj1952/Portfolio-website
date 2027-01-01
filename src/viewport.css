@@ -1,41 +1,55 @@
-/* The visible page begins below the settled mast. Never clip longer content. */
+/* Adjacent sections share one spacing interval within each chapter. */
 .content > section:not(#top) {
-  min-height:calc(100dvh - var(--mast-height));
+  --space:clamp(64px,8vw,128px);
+  padding-block:calc(var(--space) / 2);
+  scroll-margin-top:84px;
 }
+.content > section:is(#projects,#photography){padding-top:var(--space)}
+.content > section:is(#experience,#beyond-work){padding-bottom:var(--space)}
+.content > section:is(#projects,#about,#experience){background:#f4f3ec}
+.content > section:is(#photography,#beyond-work){background:#19181d;color:#f4f3ec}
+.content > section:is(#about,#experience,#beyond-work)::after{background:none}
+#beyond-work :is(.section-title,.bw-portal-card,.bw-portal-eyebrow){color:#f4f3ec}
+#beyond-work .section-title::before,#photography .section-title::before{color:#ff906b}
+#beyond-work .bw-portal-card+.bw-portal-card{border-color:#807d85}
+#beyond-work .bw-vinyl-peek{outline:1px solid #a7a3ac;box-shadow:0 12px 32px #0009}
+#beyond-work .bw-portal-card:is(:hover,:focus-visible) .bw-portal-cta,
+#photography .photo-heading a:hover{color:#ff906b}
+#beyond-work .bw-portal-card:focus-visible{outline:2px solid #ff906b}
+.content .endpaper{background:#c4321d}
 .content #photography .photo-heading {padding-inline:0}
-@media (min-width: 801px) {
-  .content > section:not(#top) {
-    padding-block:4svh;
-  }
-  .content > section:not(#top) .section-title {
-    font-size:clamp(40px,min(6.2vw,10svh),120px);
-  }
-  .content > :is(#photography,#beyond-work) > .fade-in-section {
-    min-height:calc(100dvh - var(--mast-height) - 8svh);
-    display:flex;
-    flex-direction:column;
-  }
-  #photography .film {
-    --frame:min(40vw,56svh);
-    margin-block:auto;
-  }
-  #photography .film-controls {margin-top:1svh}
-  #beyond-work .bw-portal-grid {margin-block:auto}
+@media (min-width:801px){
+ .content > section:not(#top) .section-title{font-size:clamp(40px,min(6.2vw,10svh),120px)}
+ #photography .film{--frame:min(40vw,56svh)}
+ #photography .film-controls{margin-top:1svh}
 }
-@media (max-width:800px) {
-  .content > section#photography > .fade-in-section {
-    min-height:calc(100dvh - var(--mast-height) - 120px);
-    display:flex;
-    flex-direction:column;
-    justify-content:space-evenly;
-  }
-}
-
 @media(max-width:760px) and (orientation:portrait) {
-  .content > section#beyond-work {padding-block:3svh}
+
   #beyond-work .bw-portal-card {padding-block:1.7svh;gap:12px}
   #beyond-work .bw-portal-preview {min-height:0;height:clamp(112px,15svh,172px)}
   #beyond-work .bw-portal-preview > img {width:clamp(66px,9svh,104px);height:auto}
   #beyond-work .bw-portal-body {gap:9px}
   #beyond-work .bw-portal-body h3 {font-size:clamp(29px,4svh,36px)}
+}
+
+#about .sk-tabs{flex-wrap:wrap;gap:0 4px}
+#about .sk-tab{min-height:44px;min-width:44px;padding:0 10px}
+#photography .photo-heading a,.end-index div a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.end-index div{row-gap:0}
+#experience .role summary small{grid-column:1;font-size:16px;line-height:1.4;font-weight:400}
+#experience .role[open] summary small{display:none}
+
+#experience .chronology summary em{font-weight:600;color:#47434a}
+#experience .chronology summary span{font-variant-numeric:tabular-nums}
+#experience .chronology .role ul{list-style:none;padding:0;max-width:62ch;line-height:1.55}
+#experience .chronology .role li{padding:0 0 .85em}
+#experience .chronology .role li:last-child{padding-bottom:0}
+#experience .chronology summary:hover{padding-inline:0}
+#experience .chronology summary:hover strong{color:#ab321a}
+#beyond-work .bw-portal-card:is(:hover,:focus-visible) h3{color:#ffad90}
+@media(min-width:901px){
+ #experience>.fade-in-section{grid-template-columns:36% 1fr;gap:7%}
+ #experience .section-title{margin-top:.18em}
+ #experience .chronology summary{padding-block:clamp(20px,2vw,36px);gap:6px}
+ #experience .chronology summary strong{font-size:clamp(30px,3vw,52px);line-height:1.2}
 }

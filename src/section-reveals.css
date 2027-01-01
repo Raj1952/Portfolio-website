@@ -8,9 +8,9 @@ html.lenis.lenis-smooth { scroll-behavior:auto }
       timeline-scope: --about-in, --jobs-in, --work-in, --film-in, --play-in;
       --fold: clamp(34px, 5vw, 78px);
     }
-    #top { z-index: 7; --cut: cover-lift; --next: --about-in }
+    #top { z-index: 7; --cut: cover-lift; --next: --work-in }
     #about {
-      z-index: 6; background: var(--navy);
+      z-index: 5; background: var(--navy);
       view-timeline: --about-in; --enter: --about-in;
       --lean: -3deg; --origin: 25% 40%;
     }
@@ -19,12 +19,12 @@ html.lenis.lenis-smooth { scroll-behavior:auto }
       box-shadow: 0 18px 32px -18px #20152166;
     }
     #experience {
-      z-index: 5; view-timeline: --jobs-in; --enter: --jobs-in;
-      --cut: split-lift; --next: --work-in;
+      z-index: 4; view-timeline: --jobs-in; --enter: --jobs-in;
+      clip-path: inset(-100px 0 0);
       --shift: 4%; --lean: 1deg;
     }
     #projects {
-      z-index: 4; background: var(--navy);
+      z-index: 6; background: var(--navy);
       view-timeline: --work-in; --enter: --work-in;
       clip-path: inset(-100px 0 0);
       --size: .946;
@@ -102,7 +102,7 @@ html.lenis.lenis-smooth { scroll-behavior:auto }
     @keyframes release-shadow { from { opacity: 1 } to { opacity: 0 } }
 
     /* Sculpt the trailing edge of the front sheet on the same clock. */
-    .content > :is(#top,#experience,#photography) {
+    .content > :is(#top,#photography) {
       animation: var(--cut) ease-in-out both;
       animation-timeline: var(--next);
       animation-range: entry 0% cover 84svh;
@@ -110,11 +110,6 @@ html.lenis.lenis-smooth { scroll-behavior:auto }
     @keyframes cover-lift {
       0%,100% { clip-path: inset(0) }
       42% { clip-path: inset(0 round 0 0 17vw 17vw / 0 0 var(--fold) var(--fold)) }
-    }
-    @keyframes split-lift {
-      0%,100% { clip-path: polygon(0 -100px,100% -100px,100% 100%,45% 100%,45% 100%,0 100%) }
-      38% { clip-path: polygon(0 -100px,100% -100px,100% 100%,45% 100%,45% calc(100% - var(--fold)),0 calc(100% - var(--fold))) }
-      68% { clip-path: polygon(0 -100px,100% -100px,100% calc(100% - var(--fold)),45% calc(100% - var(--fold)),45% 100%,0 100%) }
     }
     @keyframes record-lift {
       0%,100% { clip-path: inset(-100px 0 0) }
